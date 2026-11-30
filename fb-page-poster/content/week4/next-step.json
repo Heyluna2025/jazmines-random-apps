@@ -1,0 +1,41 @@
+{
+  "post": "Week 4 · Sun · Your next step with AEC and ABC (Jazmine + Lloyd, carousel version of the joint Reel)",
+  "when": "2026-12-06 (Sun) 9:00 AM",
+  "platforms": ["facebook", "instagram"],
+  "caption": "Ready to learn AI with us? Here's your next step. 💜\n\nFrom Coach Jazmine and Coach Lloyd: wherever you are with AI, there's a place for you here.\n\n💜 Want to learn AI with friends, at your own pace? Join AI Empowered Club. Send us a message to know more.\n🚀 Ready to build and sell your own digital product? Batch 3 of AI Builder's Camp is coming. 👉 aibuilderscamp.ph\n🤔 Still deciding? Send us your questions and we'll help you choose.\n\nYour next step starts here.\n\n#AIEmpoweredClub #AIBuildersCamp #YourAIBestie",
+  "slides": [
+    {
+      "layout": "cover",
+      "tag": "Your next step",
+      "title": "Ready to learn AI\n*with us?*",
+      "subtitle": "A message from Coach Jazmine and Coach Lloyd."
+    },
+    {
+      "layout": "people",
+      "theme": "light",
+      "kicker": "Your guides",
+      "title": "There's a place for *you* here",
+      "people": [
+        { "name": "Coach Jazmine", "role": "Co-founder, AI Empowered Club", "detail": "", "photo": "brand/people/coach-jazmine.jpg" },
+        { "name": "Coach Lloyd", "role": "Co-founder, AI Empowered Club", "detail": "", "photo": "brand/people/coach-lloyd.jpg" }
+      ]
+    },
+    {
+      "layout": "steps",
+      "kicker": "Pick your next step",
+      "title": "Where are you *right now?*",
+      "steps": [
+        { "icon": "users", "title": "Learn with AEC", "text": "Learn AI with friends, at your own pace. Send us a message to join." },
+        { "icon": "rocket", "title": "Build with ABC", "text": "Batch 3 is coming. Details at aibuilderscamp.ph." },
+        { "icon": "help", "title": "Still deciding?", "text": "Send us your questions. We'll help you choose." }
+      ]
+    },
+    {
+      "layout": "cta",
+      "values": ["Own it", "Speak up", "Move forward"],
+      "title": "Your next step\n*starts here.*",
+      "body": "Batch 3 is coming. Learn more at aibuilderscamp.ph, or send us a message.",
+      "button": "aibuilderscamp.ph"
+    }
+  ]
+}

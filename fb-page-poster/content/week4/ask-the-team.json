@@ -1,0 +1,43 @@
+{
+  "post": "Week 4 · Thu · Ask the ABC team (collects real audience questions; answers go in a follow-up post)",
+  "when": "2026-12-03 (Thu) 9:00 AM",
+  "platforms": ["facebook", "instagram"],
+  "caption": "Got questions about AI Builder's Camp? Ask the ABC team! 🙋‍♀️🙋‍♂️\n\nNo question is too basic. Ask us about:\n\n🧩 Whether ABC fits where you are right now\n🗓️ The weekly schedule and how much time it takes\n🎁 What you'll build in 8 weeks\n🤝 How our coaches guide you\n📣 Batch 3\n\nDrop your question in the comments or send us a message. We'll answer the most-asked ones in a post next week. 👇\n\n#AIBuildersCamp #AIEmpoweredClub #YourAIBestie",
+  "slides": [
+    {
+      "layout": "cover",
+      "tag": "Ask the ABC team",
+      "title": "Ask us\n*anything.*",
+      "subtitle": "Your questions about AI Builder's Camp, answered by the team."
+    },
+    {
+      "layout": "bullets",
+      "theme": "light",
+      "kicker": "Ask us about",
+      "title": "No question is *too basic*",
+      "icon": "help",
+      "items": [
+        "Whether ABC fits where you are right now",
+        "The weekly schedule and how much time it takes",
+        "What you'll build in 8 weeks",
+        "How our coaches guide you, and Batch 3"
+      ]
+    },
+    {
+      "layout": "steps",
+      "kicker": "How to ask",
+      "title": "Two easy ways",
+      "steps": [
+        { "icon": "chat", "title": "Comment below", "text": "Drop your question on this post." },
+        { "icon": "megaphone", "title": "Or send us a message", "text": "Prefer to ask privately? Message our Page." },
+        { "icon": "check", "title": "We'll answer next week", "text": "The most-asked questions get answered in a post." }
+      ]
+    },
+    {
+      "layout": "cta",
+      "title": "What do you want\nto *know?*",
+      "body": "Comment your question below. Batch 3 details: aibuilderscamp.ph",
+      "button": "Ask in the comments"
+    }
+  ]
+}

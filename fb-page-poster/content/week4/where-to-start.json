@@ -1,0 +1,56 @@
+{
+  "post": "Week 4 · Tue · AEC and ABC: where should you start? (both founders, carousel)",
+  "when": "2026-12-01 (Tue) 9:00 AM",
+  "platforms": ["facebook", "instagram"],
+  "caption": "AEC or ABC: where should you start? 🤔\n\nWe get this question a lot, so here's a quick guide:\n\n💜 AI Empowered Club (AEC) is our community and learning home. Start here if you're new to AI, want to learn at your own pace, and want friends to learn with.\n\n🚀 AI Builder's Camp (ABC) is our 8-week program under AEC. Start here if you're ready to turn your skills into your own digital product, with coaches guiding you every week.\n\nStill not sure? Tell us where you are with AI in the comments or send us a message, and we'll help you pick the right path. 👇\n\nABC details: aibuilderscamp.ph\n\n#AIEmpoweredClub #AIBuildersCamp #YourAIBestie",
+  "slides": [
+    {
+      "layout": "cover",
+      "tag": "AEC or ABC?",
+      "title": "Where should\n*you start?*",
+      "subtitle": "Two ways to learn AI with us. Here's how to choose."
+    },
+    {
+      "layout": "statement",
+      "kicker": "Two paths, one home",
+      "title": "One community.\n*Two ways to grow.*",
+      "body": "AI Empowered Club is our community and learning home. AI Builder's Camp is our 8-week program under AEC, for people ready to build and sell their own digital product."
+    },
+    {
+      "layout": "bullets",
+      "kicker": "Start with AEC if…",
+      "title": "You want to *learn AI*",
+      "icon": "compass",
+      "items": [
+        "You're new to AI and want to learn at your own pace.",
+        "You want to use tools like Claude and ChatGPT for work and life.",
+        "You want a community of friends to learn with."
+      ]
+    },
+    {
+      "layout": "bullets",
+      "theme": "light",
+      "kicker": "Start with ABC if…",
+      "title": "You're ready to *build*",
+      "icon": "rocket",
+      "items": [
+        "You want to turn your skills into your own digital product.",
+        "You want a clear 8-week plan with weekly sessions.",
+        "You want coaches guiding you as you build and sell."
+      ]
+    },
+    {
+      "layout": "statement",
+      "kicker": "Still deciding?",
+      "title": "Start where\n*you are.*",
+      "body": "Tell us where you are with AI and what you want to achieve. We'll help you pick the path that fits."
+    },
+    {
+      "layout": "cta",
+      "values": ["Learn", "Build", "Grow"],
+      "title": "Choose your\n*path.*",
+      "body": "Send us a message, or see ABC details at aibuilderscamp.ph.",
+      "button": "Send us a message"
+    }
+  ]
+}
