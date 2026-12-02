@@ -1,0 +1,53 @@
+/* Shared stylesheet for monthly social graphics.
+   Set the variables in :root to the brand's values; the classes stay the same.
+   The example values are AI Empowered Club's. */
+:root{
+  --primary:#6a35d4;      /* main brand colour: pills, hub core, accent words */
+  --primary-top:#5b21d6;  /* grid background, top of gradient */
+  --primary-deep:#4c1d95; /* grid background, bottom; dark text on soft */
+  --soft:#ddd0ff;         /* big circles, soft nodes, comment boxes */
+  --accent:#ee6a3c;       /* one sharp accent: dots, step labels, Day 1 */
+  --ink:#141217;          /* text on light, outlines */
+  --paper:#fbf8f4;        /* light backgrounds */
+  --dark:#0a0612;         /* dark background */
+  --glow:121,66,226;      /* RGB of the glow on dark backgrounds */
+  --grid-line:255,255,255;/* RGB of grid lines on the primary background */
+  --f-head:Archivo,system-ui,sans-serif;          /* heavy headline face */
+  --f-caps:Anton,Impact,sans-serif;               /* condensed caps face */
+  --f-accent:"Instrument Serif",Georgia,serif;    /* italic accent words */
+  --f-body:Inter,system-ui,sans-serif;            /* body, labels, footers */
+}
+.post{position:relative;overflow:hidden;box-sizing:border-box;font-family:var(--f-body);color:var(--ink);background:#ffffff}
+.post *{box-sizing:border-box}
+.paper{background:var(--paper)}
+.grid-bg{background-color:var(--primary-deep);background-image:linear-gradient(rgba(var(--grid-line),.07) 2px,transparent 2px),linear-gradient(90deg,rgba(var(--grid-line),.07) 2px,transparent 2px),linear-gradient(165deg,var(--primary-top) 0%,var(--primary-deep) 100%);background-size:68px 68px,68px 68px,100% 100%;color:#ffffff}
+.night{background-color:var(--dark);background-image:linear-gradient(rgba(var(--glow),.12) 2px,transparent 2px),linear-gradient(90deg,rgba(var(--glow),.12) 2px,transparent 2px),radial-gradient(circle at 50% 45%,rgba(var(--glow),.45),transparent 60%);background-size:68px 68px,68px 68px,100% 100%;color:#f5f3ff}
+.bgimg{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.caps{font-family:var(--f-caps);text-transform:uppercase;font-weight:400;line-height:.98;margin:0}
+.heavy{font-family:var(--f-head);font-weight:900;letter-spacing:-.025em;line-height:1;margin:0}
+.accent{font-family:var(--f-accent);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.spaced{text-transform:uppercase;letter-spacing:.32em;font-weight:500}
+.top{position:absolute;left:64px;right:64px;top:56px;display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:600}
+.foot{position:absolute;left:64px;right:64px;bottom:56px;display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:600}
+.logo{height:46px;width:auto;display:block}
+.pill{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:12px 26px;font-weight:700;font-size:24px;white-space:nowrap}
+.pill.p{background:var(--primary);color:#ffffff}
+.pill.a{background:var(--accent);color:#ffffff}
+.pill.k{background:var(--ink);color:#ffffff}
+.pill.w{background:#ffffff;color:var(--primary-deep)}
+.count{background:var(--ink);color:#ffffff;border-radius:999px;padding:6px 16px;font-size:22px;font-weight:700}
+.save{display:flex;align-items:center;gap:10px}
+.ico{width:56px;height:56px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ring{position:absolute;left:240px;top:490px;width:600px;height:600px;border-radius:50%;border:4px dashed var(--ink)}
+.core{position:absolute;left:430px;top:680px;width:220px;height:220px;border-radius:50%;background:var(--primary);border:5px solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#ffffff;font-family:var(--f-head);font-weight:900;font-size:30px;text-align:center;line-height:1}
+.node{position:absolute;width:128px;height:128px;margin-left:-64px;margin-top:-64px;border-radius:50%;border:5px solid var(--ink);display:flex;align-items:center;justify-content:center}
+.node.p{background:var(--primary);color:#ffffff}
+.node.a{background:var(--accent);color:#ffffff}
+.node.s{background:var(--soft);color:var(--ink)}
+.lab{position:absolute;width:300px;margin-left:-150px;text-align:center;font-weight:800;font-size:22px;letter-spacing:.06em;text-transform:uppercase;line-height:1.15}
+.slide-h{font-size:64px;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+.slide-p{font-size:34px;line-height:1.4;margin:0}
+.bul{margin:0;padding-left:34px;font-size:34px;line-height:1.5}
+.photo{position:absolute;border:4px dashed rgba(255,255,255,.7);border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#ffffff;font-size:26px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;text-align:center;background:rgba(255,255,255,.06)}
+.disc{position:absolute;border-radius:50%}
+.tile7{width:112px;height:132px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1}

@@ -1,0 +1,562 @@
+<title>AEC Social December</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE work: a social team's monthly review and posting plan
+   IDEA the brand's own Instagram run-sheet: a month calendar, then each post as it will appear
+   PICTURE November's likes per post as bars; December as a calendar of coloured post chips
+   COLOUR white ground, ink, AEC violet leads, orange marks proof/wins, grape for club life
+   TYPE League Spartan + Inter (from the AEC feed brand kit)
+   LAYOUT title + finding + figures, chart full width; calendar full width; post cards = phone mock left, copy right */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141217);--ink:light-dark(#141217,#f3f0fa);--grey:light-dark(#5e5a66,#b4adc0);--line:light-dark(rgba(20,18,23,.12),rgba(243,240,250,.14));--soft:light-dark(#f4f1fb,#1f1b29);--violet:light-dark(#7c3aed,#a78bfa);--grape:light-dark(#4c1d95,#c4b5fd);--lilac:light-dark(#ddd0ff,#2e2547);--orange:light-dark(#d9541f,#ff8a5c);--peach:light-dark(#ffe7dd,#3a2219);--good:light-dark(#0f7a4a,#5fd39a);--bad:light-dark(#b42318,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:"League Spartan",Inter,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:800}
+h3{font-size:20px;font-weight:800}
+p{margin:.5em 0}
+a{color:var(--violet)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--grape);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 40px)}
+:root:not([data-theme=light]) .top{background:light-dark(#4c1d95,#2a1650)}
+.top p{color:#e9e2ff;max-width:68ch;font-size:17px}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.nav a{color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:8px 14px;text-decoration:none;font-weight:600;font-size:14px}
+.nav a:hover{background:rgba(255,255,255,.14)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:12px;margin:22px 0}
+.kpi{border-top:3px solid var(--violet);padding-top:8px}
+.kpi b{display:block;font:800 clamp(28px,3.6vw,40px)/1 "League Spartan",sans-serif;white-space:nowrap}
+.kpi span{font-size:14px;color:var(--grey)}
+.kpi.bad{border-color:var(--orange)}
+.rows{display:grid;gap:6px;margin-top:10px}
+.row{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px}
+.row .d{color:var(--grey);white-space:nowrap}
+.row .t{position:relative;padding:6px 8px;border-radius:6px;background:var(--soft);overflow:hidden}
+.row .t i{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--c) 30%,transparent)}
+.row .t span{position:relative}
+.row .v{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--grey);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.cols{display:grid;gap:28px}
+@media(min-width:900px){.cols{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+.panel{border:1px solid var(--line);border-radius:12px;padding:18px}
+.find{display:grid;gap:14px}
+.find div{border-left:3px solid var(--violet);padding-left:12px}
+.find b{display:block}
+.ksst{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));margin-top:16px}
+.ksst .panel h3{margin-bottom:8px}
+.ksst ul{margin:0;padding-left:18px}
+.ksst li{margin:6px 0}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;color:#fff;background:var(--c)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--grey)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:16px}
+.cal .h{font-size:13px;color:var(--grey);font-weight:600;padding:4px}
+.cal .c{min-height:92px;border:1px solid var(--line);border-radius:8px;padding:6px;font-size:13px;background:var(--bg)}
+.cal .c.off{background:var(--soft);border-color:transparent}
+.cal .n{font-weight:700}
+.cal .ev{display:block;color:var(--grey);font-size:12px;line-height:1.25;margin-top:2px}
+.cal a.chip{display:block;margin-top:4px;padding:3px 6px;border-radius:5px;color:#fff;background:var(--c);text-decoration:none;font-size:12px;line-height:1.25;font-weight:600}
+@media(max-width:700px){.cal{grid-template-columns:minmax(0,1fr)}.cal .h,.cal .c.off,.cal .c.empty{display:none}.cal .c{min-height:0;display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:8px}}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.filters button{font:600 14px Inter,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:9px 14px;cursor:pointer;min-height:40px}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.post{display:grid;gap:22px;padding:26px 0;border-top:1px solid var(--line)}
+@media(min-width:860px){.post{grid-template-columns:340px minmax(0,1fr)}}
+.phone{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);align-self:start;max-width:380px}
+@media(min-width:860px){.phone{position:sticky;top:12px}}
+.ph{display:flex;align-items:center;gap:8px;padding:10px 12px;font-size:13px;font-weight:600}
+.av{width:28px;height:28px;border-radius:50%;background:var(--violet);color:#fff;display:grid;place-items:center;font:800 12px "League Spartan",sans-serif}
+.tile{aspect-ratio:4/5;background:var(--c);color:#fff;padding:22px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.tile.reel{aspect-ratio:9/12}
+.tile .k{font-size:12px;font-weight:700;opacity:.85}
+.tile .hk{font:800 clamp(24px,6.4vw,30px)/1.05 "League Spartan",sans-serif;letter-spacing:-.02em}
+.tile .ft{display:flex;justify-content:space-between;font-size:12px;opacity:.9}
+.tile .dots{display:flex;gap:4px}
+.tile .dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5)}
+.tile .dots i:first-child{background:#fff}
+.play{position:absolute;right:18px;top:18px;width:34px;height:34px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center}
+.play:after{content:"";border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.cap{padding:10px 12px 14px;font-size:13px;white-space:pre-wrap;max-height:9.5em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--grey)}
+.meta b{color:var(--ink)}
+.prio{font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.prio.must{border-color:var(--violet);color:var(--violet)}
+.post h3{font-size:clamp(22px,2.6vw,28px);margin:8px 0 6px}
+.why{color:var(--grey);margin:0 0 12px}
+.blk{margin-top:16px}
+.blk h4{font:600 14px Inter,sans-serif;color:var(--grey);margin:0 0 6px}
+.blk ol{margin:0;padding-left:22px}
+.blk li{margin:5px 0}
+.blk li b{white-space:nowrap}
+.copy{position:relative;background:var(--soft);border-radius:10px;padding:14px 14px 14px;white-space:pre-wrap;font-size:15px}
+.copy button{float:right;margin:0 0 8px 10px;font:600 13px Inter,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:7px 11px;cursor:pointer;min-height:36px}
+.flag{border-left:3px solid var(--orange);background:var(--peach);padding:10px 12px;border-radius:0 8px 8px 0;font-size:14px;margin-top:12px}
+.note{font-size:14px;color:var(--grey)}
+.stories{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));margin-top:14px}
+.steps{counter-reset:s;display:grid;gap:10px;padding:0;list-style:none}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:10px}
+.steps li:before{content:counter(s);font:800 22px/1 "League Spartan",sans-serif;color:var(--violet)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--grey);font-weight:600}}
+</style>
+
+<header class="band top">
+  <div class="wrap">
+    <h1>AI Empowered Club social plan, December 2026</h1>
+    <p>Facebook and Instagram. November review first, then 19 December posts with slides or reel scripts and captions ready to paste. Times are Manila time. Prepared Dec 2, 2026.</p>
+    <nav class="nav"><a href="#review">November review</a><a href="#calendar">December calendar</a><a href="#posts">All 19 posts</a><a href="#stories">Stories</a><a href="#monthly">Every 1st of the month</a></nav>
+  </div>
+</header>
+
+<section class="band" id="review">
+  <div class="wrap">
+    <h2>November: 12 Instagram posts got 20 likes and 1 comment in total</h2>
+    <p class="note">From @aiempoweredclub feed posts, Nov 10 to Nov 29, pulled through the Meta connector. Likes and comments only: reach, views, saves and shares are not available through it, and Facebook Page posts could not be read (see "What we could not see").</p>
+    <div class="kpis">
+      <div class="kpi"><b>12</b><span>feed posts, all carousels</span></div>
+      <div class="kpi bad"><b>0</b><span>Reels in November</span></div>
+      <div class="kpi bad"><b>1.7</b><span>likes per post on average</span></div>
+      <div class="kpi bad"><b>1</b><span>comment across the month</span></div>
+      <div class="kpi bad"><b>27 days</b><span>with no feed post, Oct 14 to Nov 9</span></div>
+      <div class="kpi"><b>663</b><span>posts members made in Circle in November</span></div>
+    </div>
+    <div class="cols">
+      <div>
+        <h3>Likes per November post</h3>
+        <div class="rows" id="bars"></div>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div class="panel find">
+        <div><b>The problem is reach, not one bad post.</b>Every format scored near zero, and October's 8 Reels got 1 like in total. Nobody outside the current followers is seeing the account yet, so post-by-post comparisons are weak.</div>
+        <div><b>Faces did best.</b>"Nobody builds alone" (the coaches) got 10 of the month's 20 likes, most likely from the coaches themselves. The single-coach spotlights after it got 0 or 1. They probably weren't Collab posts, so they never showed up for the coaches' own followers.</div>
+        <div><b>Three in four posts sold something with no date.</b>9 of 12 posts ended in "Batch 3 is coming" or "Send us a message". Batch 3 has no open date or price yet, so there was nothing to act on.</div>
+        <div><b>The best moments never made the feed.</b>Breakfast Club QC (Nov 8), the free AI Office webinar (Nov 22), AI Build Day Baguio (Nov 29), the NVIDIA invite and the new free 7-Day Challenge.</div>
+        <div><b>The community is loud, just not on social.</b>In Circle, members posted 241 Friday Wins in November (about 3 comments each). The #DateWithBob contest got 22 comments, and the Taglish ABC mini-lesson got 7. None of it was reused on social.</div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:34px">What to keep, stop, start and test</h3>
+    <div class="ksst">
+      <div class="panel"><h3><span class="tag" style="--c:var(--good)">Keep</span></h3><ul>
+        <li>Prompt carousels with the prompt on its own slide. They're the right format for saves, so give them a fixed day ("Prompt of the Week", Mondays) and 4 weeks before judging them.</li>
+        <li>Real faces: coaches, Jazmine, members.</li>
+        <li>The 9 AM slot for carousels, the clean brand look and the "Bestie" voice.</li>
+      </ul></div>
+      <div class="panel"><h3><span class="tag" style="--c:var(--bad)">Stop</span></h3><ul>
+        <li>"Batch 3 is coming" posts until there's a date and a waitlist link.</li>
+        <li>"Send us a message" as the only CTA. Give one clear next step: the free 7-Day Challenge.</li>
+        <li>Posting 16 Stories within 10 minutes (Dec 2). Spread 3 to 5 frames across the day.</li>
+        <li>Going silent for weeks between campaigns.</li>
+      </ul></div>
+      <div class="panel"><h3><span class="tag" style="--c:var(--violet)">Start</span></h3><ul>
+        <li>Reels twice a week. Reels are how non-followers find you.</li>
+        <li>Member wins every week, with their permission. You already have hundreds in Circle.</li>
+        <li>Collab posts with coaches and partners, so posts appear on their followers' feeds too.</li>
+        <li>Event recaps within 48 hours of every live event.</li>
+        <li>Questions people can answer in one word ("comment your city"), and actually replying.</li>
+      </ul></div>
+      <div class="panel"><h3><span class="tag" style="--c:var(--orange)">Test</span></h3><ul>
+        <li>7 PM for Reels against 9 AM for carousels.</li>
+        <li>Taglish hooks against English hooks on the same topic.</li>
+        <li>Comment-a-keyword CTAs (OFFICE, 2027) against "link in bio".</li>
+        <li>Boosting the best Reel of the month with a small budget. The ad account has no payment method yet.</li>
+      </ul></div>
+    </div>
+
+    <h3 style="margin-top:34px">Every November post</h3>
+    <div class="scroll"><table class="stack" id="novtable"><thead><tr><th>Posted (Manila)</th><th>Post</th><th>Type</th><th>Likes</th><th>Comments</th><th>Verdict</th></tr></thead><tbody></tbody></table></div>
+
+    <div class="panel" style="margin-top:24px">
+      <h3>What we could not see</h3>
+      <p>The Meta connector gives likes and comments for Instagram feed posts only. For a proper read on Jan 1, export these from Meta Business Suite (Insights → Content → Export) for both Instagram and Facebook: <b>reach, views, saves, shares, profile visits, follows and link clicks</b> per post, plus follower count on the 1st of each month. Facebook Page posts weren't readable here. If they were cross-posted from Instagram, the same verdicts apply, but check the Facebook numbers in the export.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="calendar" style="background:var(--soft)">
+  <div class="wrap">
+    <h2>December: 19 posts, 4 or 5 a week, built around real events</h2>
+    <p>Each week has one Prompt of the Week, one member win, two Reels and an event or invite post. One CTA for new people all month: the <b>free 7-Day AI Empowered Challenge</b>. Click a post to jump to its full copy.</p>
+    <div class="legend" id="legend2"></div>
+    <div class="cal" id="cal"></div>
+  </div>
+</section>
+
+<section class="band" id="posts">
+  <div class="wrap">
+    <h2>The posts, as they will appear</h2>
+    <p class="note">Each post goes to Instagram and Facebook. On Instagram, links go in the bio. On Facebook, paste the full link in the caption. Orange boxes are things to confirm before posting.</p>
+    <div class="filters" id="filters"></div>
+    <div id="list"></div>
+  </div>
+</section>
+
+<section class="band" id="stories" style="background:var(--soft)">
+  <div class="wrap">
+    <h2>Stories: 3 to 5 frames a day, spread out</h2>
+    <div class="stories">
+      <div class="panel"><h3>Every week</h3><ul><li>Mon: poll teasing the Prompt of the Week ("Gamit mo ba ang AI sa budget?")</li><li>Wed: behind the scenes (planning, AI office, coaching call)</li><li>Fri: reshare 2 or 3 Friday Wins from Circle, with permission</li><li>Share every new feed post to Stories 1 to 2 hours after posting</li></ul></div>
+      <div class="panel"><h3>Dec 3 to 6</h3><ul><li>Countdown sticker: AI Build Day QC, Sun Dec 6</li><li>Dec 4: "We're at the NVIDIA AI Campout" live frames</li><li>Dec 6: live frames from Build Day, then "It's live!" moments</li></ul></div>
+      <div class="panel"><h3>Dec 10 to 20</h3><ul><li>Dec 10: ABC graduation night (outfits, the venue, the toast)</li><li>Question box: "What do you want to learn about AI in 2027?" (use the answers for January)</li><li>Members only: AEC Bingo reminder, closes Dec 20</li></ul></div>
+      <div class="panel"><h3>Dec 26 to 31</h3><ul><li>"This or that" stickers: ChatGPT or Claude, reels or carousels</li><li>Dec 31: "Day 1 starts tomorrow" link sticker to join-free</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="monthly">
+  <div class="wrap cols">
+    <div>
+      <h2>Every 1st of the month</h2>
+      <ol class="steps">
+        <li><span><b>Export last month's insights</b> for Instagram and Facebook from Meta Business Suite: reach, views, likes, comments, saves, shares and follows per post.</span></li>
+        <li><span><b>Score every post</b> as Keep, Fix or Drop, and fill the scorecard on the right.</span></li>
+        <li><span><b>Pull next month's events</b> from the Circle calendar and announcements: live classes, Build Days, Breakfast Clubs, batch dates.</span></li>
+        <li><span><b>Pick 4 or 5 Member Wins</b> from Circle's Friday Wins and ask each member for permission.</span></li>
+        <li><span><b>Draft the plan</b> in this same format, then get Jazmine's OK before the 3rd.</span></li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h3>Scorecard to fill on January 1</h3>
+      <div class="scroll"><table class="stack"><thead><tr><th>Measure</th><th>Nov</th><th>Dec goal</th><th>Dec actual</th></tr></thead><tbody>
+        <tr><td data-l="Measure">Feed posts</td><td data-l="Nov">12</td><td data-l="Dec goal">19</td><td data-l="Dec actual">&nbsp;</td></tr>
+        <tr><td data-l="Measure">Reels</td><td data-l="Nov">0</td><td data-l="Dec goal">7</td><td data-l="Dec actual">&nbsp;</td></tr>
+        <tr><td data-l="Measure">Likes per post</td><td data-l="Nov">1.7</td><td data-l="Dec goal">5+</td><td data-l="Dec actual">&nbsp;</td></tr>
+        <tr><td data-l="Measure">Comments in month</td><td data-l="Nov">1</td><td data-l="Dec goal">25+</td><td data-l="Dec actual">&nbsp;</td></tr>
+        <tr><td data-l="Measure">Saves + shares</td><td data-l="Nov">not pulled</td><td data-l="Dec goal">set baseline</td><td data-l="Dec actual">&nbsp;</td></tr>
+        <tr><td data-l="Measure">Reach (IG + FB)</td><td data-l="Nov">not pulled</td><td data-l="Dec goal">set baseline</td><td data-l="Dec actual">&nbsp;</td></tr>
+        <tr><td data-l="Measure">Followers on the 1st</td><td data-l="Nov">not pulled</td><td data-l="Dec goal">set baseline</td><td data-l="Dec actual">&nbsp;</td></tr>
+        <tr><td data-l="Measure">7-Day Challenge sign-ups from social</td><td data-l="Nov">not tracked</td><td data-l="Dec goal">ask "where did you hear about us?"</td><td data-l="Dec actual">&nbsp;</td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P={learn:{n:'Learn',c:'#7c3aed'},proof:{n:'Member win',c:'#d9541f'},club:{n:'Inside the Club',c:'#4c1d95'},invite:{n:'Invite',c:'#141217'}};
+const NT={offer:{n:'Offer / pitch',c:'#141217'},people:{n:'People / coaches',c:'#d9541f'},learn:{n:'Learn / prompt',c:'#7c3aed'}};
+const NOV=[
+['Nov 10, 9:30 PM','"Tired of watching AI tutorials?" ABC intro','offer',3,1,'Keep the hook, add a date'],
+['Nov 11, 9:03 AM','Meet AI Empowered Club','offer',2,0,'Fix: one clear CTA'],
+['Nov 12, 10:44 PM','Ways Claude can work on your laptop','learn',1,0,'Fix: post at 9 AM, prompt slide'],
+['Nov 14, 9:02 AM','"Nobody builds alone": the coaches','people',10,0,'Keep: faces + tagged coaches'],
+['Nov 15, 9:02 AM','ABC FAQ','offer',1,0,'Drop until Batch 3 dates exist'],
+['Nov 19, 9:02 AM','Coach Spotlight: Ann','people',1,0,'Fix: Collab post with the coach'],
+['Nov 20, 9:02 AM','Coach Spotlight: Maron','people',1,0,'Fix: Collab post with the coach'],
+['Nov 21, 9:02 AM','"Only using Claude to chat?"','offer',1,0,'Fix: teach one thing, then invite'],
+['Nov 26, 9:02 AM','Coach Spotlight: Renz','people',0,0,'Fix: Collab post with the coach'],
+['Nov 27, 9:02 AM','Coach Lloyd: one idea into a week of posts','learn',0,0,'Keep format, give it 4 weeks'],
+['Nov 28, 9:03 AM','Coach Jazmine: brain dump to weekly plan','learn',0,0,'Keep format, give it 4 weeks'],
+['Nov 29, 9:02 AM','"What happens when you get stuck in ABC?"','offer',0,0,'Drop until Batch 3 dates exist']];
+const mx=10;
+document.getElementById('bars').innerHTML=NOV.map(r=>`<div class="row" style="--c:${NT[r[2]].c}"><span class="d">${esc(r[0].split(',')[0])}</span><span class="t"><i style="width:${Math.max(r[3]/mx*100,0)}%"></i><span>${esc(r[1])}</span></span><span class="v">${r[3]}</span></div>`).join('');
+const lg=Object.values(NT).map(t=>`<span><i style="background:${t.c}"></i>${t.n}</span>`).join('');
+document.getElementById('legend').innerHTML=lg;
+document.querySelector('#novtable tbody').innerHTML=NOV.map(r=>`<tr><td data-l="Posted">${esc(r[0])}</td><td data-l="Post">${esc(r[1])}</td><td data-l="Type">${esc(NT[r[2]].n)}</td><td data-l="Likes">${r[3]}</td><td data-l="Comments">${r[4]}</td><td data-l="Verdict">${esc(r[5])}</td></tr>`).join('');
+
+const X=[
+{d:3,t:'7:00 PM',f:'Reel',p:'invite',pr:'must',title:'AI Build Day QC: 3 days to go',hook:'Hindi ka marunong mag-code? Perfect.',why:'Fills the last QC seats and gives the account its first Reel since October.',
+script:[['0–3s','Jazmine to camera: "Hindi ka marunong mag-code? Perfect. Ganyan din sila nung pumasok."'],['3–12s','Clips from Build Day Baguio (Nov 29): laptops, coaches helping, someone cheering. On screen: "Baguio · Nov 29 · 1 to 5 PM"'],['12–22s','Screens of finished websites, apps and CRMs. On screen: "They walked in with an idea. They walked out with a link."'],['22–30s','Jazmine: "This Sunday, QC naman. 50 seats lang. Dalhin mo lang laptop mo at isang idea."'],['End card','AI Build Day QC · Sun, Dec 6 · 12 NN to 5 PM · Highgrounds, QC · ₱2,499 · aibuildday.live/qc']],
+cap:`Hindi ka marunong mag-code? Perfect. 😄
+
+Last Sunday in Baguio, builders walked in with one idea and walked out with a working website, app or CRM, live online, in one afternoon.
+
+This Sunday, QC naman.
+
+🛠️ AI Build Day QC
+🗓️ Sunday, December 6 · 12 NN to 5 PM
+📍 Highgrounds Cafe, Sct. Rallos, Quezon City
+🎟️ ₱2,499 · only 50 seats
+
+Learn it, build it, launch it, with our coaches beside you. In partnership with TNC.
+Bring your laptop and one idea. 💜
+
+Reserve your seat 👉 aibuildday.live/qc (link in bio)
+
+#AIBuildDay #AIEmpoweredClub #YourAIBestie #VibeCoding`,
+flag:'Needs Baguio footage. If there is none, shoot Jazmine plus screen recordings of finished projects.'},
+{d:4,t:'9:00 AM',f:'Carousel',p:'proof',pr:'must',title:'20+ messages, 1 reply, still a win',hook:'Nag-message ako sa 20+ business owners. Isa lang ang nag-reply.',why:'The first Member Win post. A relatable, honest story gets comments.',
+slides:['Nag-message ako sa 20+ business owners. Isa lang ang nag-reply. (A Builder\'s story)','What he built: a simple inventory app, made with AI, for small online sellers.','Ang daming seenzone. Some thought he was selling. After 500+ rejections in years of online selling, sanay na siya sa NO.','The one reply: "Para kang may inventory staff na alam ang mga products mo."','Then a suggestion: "Sana pwede itong tanungin: Ano ang slow-moving items natin?" That\'s his next feature.','The lesson: one honest reply beats 20 polite likes. Feedback is the win.','Learn AI with friends who cheer for your one reply. AI Empowered Club.'],
+cap:`20+ messages. 1 reply. And he called it a win. 🏆
+
+One of our builders made an inventory app with AI and asked small business owners to try it. Most didn't answer. One did, and gave him the feedback that shaped his next feature.
+
+That's how building works, bestie. You don't need everyone. You need the one person who tells you the truth.
+
+Ilan na ang na-seenzone mo this year? 😅 Share your number below. Walang judgment dito. 👇
+
+Learn AI and build with friends inside AI Empowered Club.
+
+#AIEmpoweredClub #YourAIBestie #BuildWithAI #FilipinoEntrepreneur`,
+flag:'Ask the member for permission first. Source: the Circle post "I REACHED OUT TO 20+ BUSINESS OWNERS. ISA LANG ANG NAG-REPLY." (Campfire Stories, Dec 1). Tag him only if he agrees.'},
+{d:7,t:'9:00 AM',f:'Carousel',p:'learn',pr:'must',title:'Prompt of the Week: Noche Buena in 5 minutes',hook:'Noche Buena, planned in 5 minutes with AI',why:'A useful, timely post people will save.',
+slides:['Noche Buena, planned in 5 minutes with AI','Step 1: Tell AI who\'s coming, your budget and what your family always looks for (hello, hamon at queso de bola).','Step 2: Paste the prompt on the next slide.','PROMPT: "You are my Noche Buena planner. We are [number] people, including [kids/lolas]. Budget: ₱[amount]. Must-haves: [dishes]. Plan a menu that fits the budget, a grocery list grouped by store section with estimated prices in pesos, and a cooking schedule for Dec 24 so I\'m not stuck in the kitchen at 11 PM. Ask me 3 questions before you plan."','Step 3: Check prices against your palengke or grocery app. AI guesses; you decide.','Bonus: ask "Make a version that\'s ₱1,000 cheaper."','Save this for Dec 20. 💜 New prompt every Monday.'],
+cap:`Noche Buena planner na hindi ka mapupuyat. 🎄
+
+This week's Prompt of the Week turns your guest list and budget into a menu, a grocery list with peso estimates, and a Dec 24 cooking schedule.
+
+1️⃣ List who's coming and your budget
+2️⃣ Paste the prompt on slide 4
+3️⃣ Check the prices, then lock in your list
+
+Tip: Let AI ask you questions first. Mas tama ang plano kapag kilala ka niya.
+
+Works with free ChatGPT, Claude or Gemini.
+
+Save this, then tell us: ano ang hindi pwedeng mawala sa Noche Buena niyo? 👇
+
+#AIEmpoweredClub #YourAIBestie #PromptOfTheWeek #NocheBuena`},
+{d:8,t:'7:00 PM',f:'Reel',p:'club',pr:'must',title:'AI Build Day QC recap',hook:'They walked in with an idea. They walked out with a link.',why:'Proof for the next Build Day. "Comment your city" tells you where to go next.',
+script:[['0–2s','Wide shot of the full room. On screen: "1 afternoon. 0 coding experience."'],['2–10s','Fast cuts: first prompts, puzzled faces, a coach leaning in to help.'],['10–20s','"It\'s live!" reactions, phones showing their new links.'],['20–28s','2 or 3 attendees, one line each: "Ano ginawa mo?" and "Anong feeling?"'],['28–35s','Jazmine: "Kung kaya nila, kaya mo rin. Next Build Day, saan namin dadalhin? Comment your city."']],
+cap:`They walked in with an idea. They walked out with a link. 🔗💜
+
+Thank you, QC, for spending your Sunday building with us at AI Build Day. Websites, apps and CRMs, all built in one afternoon by people who had never coded before.
+
+Next stop? Comment your city and we'll see where we bring AI Build Day next. 👇
+
+Want to keep learning between Build Days? Start free with our 7-Day AI Empowered Challenge (link in bio).
+
+#AIBuildDay #AIEmpoweredClub #YourAIBestie`,
+flag:'Film on Dec 6. Get a verbal or written OK from anyone who speaks on camera.'},
+{d:9,t:'7:00 PM',f:'Reel',p:'learn',pr:'must',title:'You don\'t need 20 AI tools',hook:'12 AI subscriptions, pero wala pang natapos?',why:'A strong beginner hook that leads into the free challenge.',
+script:[['0–3s','Jazmine: "Bestie, 12 AI subscriptions ka na, pero wala pang natapos?"'],['3–15s','"Here\'s what I tell every beginner: pick ONE AI tool. Learn it for 7 days. Use it on your real life: your work emails, your budget, your ulam plan."'],['15–25s','Quick text list on screen: Day 1 What AI is · Day 2 Free tools · Day 3 First good prompt...'],['25–35s','"That\'s our free 7-Day AI Empowered Challenge. One short video, one small task a day. Taglish. For total beginners."'],['End card','Free · link in bio']],
+cap:`Hindi mo kailangan ng 20 AI tools. Kailangan mo ng isa, at pitong araw. 💜
+
+Most beginners collect tools and never finish anything. So we made a free 7-day start:
+
+Day 1 · What AI really is
+Day 2 · Your free AI tools
+Day 3 · Your first good prompt (and staying safe)
+Day 4 · AI at work
+Day 5 · AI at home and for family
+Day 6 · AI for money and learning
+Day 7 · The 4 AI Empowered Freedoms
+
+One short video and one small task a day, in Taglish.
+
+Join free 👉 members.aiempoweredclub.com/join-free (link in bio)
+
+#AIEmpoweredClub #YourAIBestie #AIForBeginners #AEC7Day`,
+flag:'Confirm the join-free link works with a spare email and that Day 7 is live. In Drive, the free-part announcement was still marked draft and Day 7 was still being made.'},
+{d:11,t:'9:00 AM',f:'Carousel',p:'invite',pr:'must',title:'Free: the 7-Day AI Empowered Challenge',hook:'Free: 7 days to finally get AI.',why:'The one clear offer for new people. Taggable.',
+slides:['Free: 7 days to finally get AI.','Who it\'s for: total beginners, busy parents, employees and small business owners.','Days 1 to 4: What AI really is · Your free AI tools · Your first good prompt · AI at work','Days 5 to 7: AI at home and for family · AI for money and learning · The 4 AI Empowered Freedoms','Every day: Watch, Learn, Do it, Go Deeper, Quick Check, Share.','From our Challenge Wins board: "Day 7 completed!" "Finally, I found myself again!"','Start Day 1 today. Free. Link in bio.'],
+cap:`Gusto mong matuto ng AI pero hindi mo alam saan magsisimula? Start here. Free. 💜
+
+The 7-Day AI Empowered Challenge by Coach Jazmine:
+✅ one short Taglish video a day
+✅ one small task using your real life
+✅ a community that cheers when you post "Day 1 done!"
+
+No tech background needed. Just your phone or laptop and about 15 minutes a day.
+
+Tag the friend who keeps saying "gusto ko matuto ng AI." 👇
+
+Join free 👉 members.aiempoweredclub.com/join-free (link in bio)
+
+#AEC7Day #AIEmpoweredClub #YourAIBestie #AIForBeginners`,
+flag:'Slide 6 quotes members\' Challenge Wins posts. Ask them first or swap in a screenshot with names blurred.'},
+{d:12,t:'10:00 AM',f:'Photo carousel',p:'club',pr:'must',title:'ABC Batch 2 graduates',hook:'Batch 2, you did it. 🎓',why:'Real people, real pride. Graduates share it, which reaches their networks.',
+slides:['Group photo from Dec 10, The Bayleaf Intramuros: "Batch 2, you did it. 🎓"','Candid: graduates arriving in formal wear','Candid: coaches with their councils','Candid: the toast or the certificate moment','Candid: the dance floor','"8 weeks ago, an idea. Today, a product."','Batch 3 waitlist → aibuilderscamp.ph'],
+cap:`Eight weeks ago, they had ideas. Tonight, they have products, first sales and a family. 🎓💜
+
+Congratulations, AI Builders Camp Batch 2! In 8 weeks you found your purpose, built your own digital product and learned to sell it. Some of you made your first sale before your sales page was even live. 😄
+
+Thank you to our coaches, AI Council Leaders and everyone who showed up on Saturdays, Tuesdays and late nights.
+
+Batch 3 is next. Join the waitlist 👉 aibuilderscamp.ph (link in bio)
+
+#AIBuildersCamp #ABCBatch2 #AIEmpoweredClub #YourAIBestie`,
+flag:'Post as a Collab with 2 or 3 coaches. Make sure aibuilderscamp.ph has a waitlist form before this goes out.'},
+{d:14,t:'9:00 AM',f:'Carousel',p:'learn',pr:'nice',title:'Prompt of the Week: 13th month budget and gift list',hook:'Your 13th month pay, planned before it disappears',why:'A timely money topic that people share with officemates.',
+slides:['Your 13th month pay, planned before it disappears','Step 1: List your 13th month amount, bills due in Dec and Jan, and everyone on your gift list.','Step 2: Paste the prompt.','PROMPT: "Act as my friendly budget coach. My 13th month pay is ₱[amount]. Bills due before Jan 15: [list]. Savings goal: ₱[amount]. Gift list: [names, relationship, any ideas]. Split my money into bills, savings, gifts and fun. Suggest a gift for each person within the gift budget, plus a cheaper option. Show it as a table."','Step 3: Ask "What can I cut if prices go up?"','Never paste bank details, card numbers or passwords into AI. 🔒','Save + send to your officemate.'],
+cap:`Bago maubos ang 13th month mo sa "konting gastos lang"... 😅
+
+This week's Prompt of the Week splits your 13th month into bills, savings, gifts and fun, then suggests a gift for everyone on your list, with a cheaper option for each.
+
+1️⃣ List your amount, bills and gift list
+2️⃣ Paste the prompt on slide 4
+3️⃣ Ask AI what to cut if prices go up
+
+Safety reminder: never put bank details, card numbers or passwords into AI. 🔒
+
+Share this with the officemate who's already planning a staycation. 👇
+
+#AIEmpoweredClub #YourAIBestie #PromptOfTheWeek #13thMonthPay`},
+{d:16,t:'7:00 PM',f:'Reel',p:'learn',pr:'nice',title:'Christmas party games, made by AI',hook:'Wala pang games ang Christmas party niyo?',why:'Light, shareable and useful the same week.',
+script:[['0–3s','Jazmine: "Wala pang games ang Christmas party niyo? Give me 30 seconds."'],['3–15s','Screen recording: typing the prompt into Claude or ChatGPT, then the answer appearing.'],['15–25s','The team playing one of the games for a few seconds (laughs, the prize reveal).'],['25–30s','Jazmine: "Try it, then tell me kung anong game ang nanalo."']],
+cap:`Christmas party in 3 days at wala pang games? AI na bahala. 🎄🎲
+
+Copy this prompt:
+"Give me 5 Filipino Christmas party games for [number] people, [office/family/barkada], no props or only things we already have, 10 minutes each, plus funny prizes under ₱100."
+
+Then ask: "Make one game about our office inside jokes: [add 3]." 😂
+
+Comment GAMES with your group size and we'll reply with our favorite game for your crew. 👇
+
+#AIEmpoweredClub #YourAIBestie #ChristmasParty #AIForBeginners`,
+flag:'Someone must reply to every GAMES comment within a day.'},
+{d:17,t:'9:00 AM',f:'Carousel',p:'proof',pr:'must',title:'"What if nobody buys?" Then, the first sale',hook:'"What if nobody buys?" She asked that all week.',why:'A clear before-and-after story. The best proof for Batch 3.',
+slides:['"What if nobody buys?" She asked that all week.','Week 1: found her purpose.','Week 2: built her offer (twice 😂).','Week 3: built and tested her product, HANA.','Launch week: sales page done, personal messages sent... sangkatutak na seenzone.','Then one morning: FIRST SALE. 🥹 "Mas nakakakilig pa sa first love ko!"','Overthinker ka rin? You\'re in good company. AI Builders Camp Batch 3 · aibuilderscamp.ph'],
+cap:`"What if nobody buys?"
+She asked that all week. Then she got her first sale. 🥹💜
+
+One of our AI Builders Camp Batch 2 builders went from idea to a live product, HANA, in four weeks, with a lot of overthinking, seenzones and Claude in between.
+
+Her words: "It's not even just about the money. It's the feeling of knowing that someone saw value in something I created."
+
+Overthinker ka rin? Type 🙋 below. Hindi ka nag-iisa.
+
+Batch 3 waitlist 👉 aibuilderscamp.ph (link in bio)
+
+#AIBuildersCamp #AIEmpoweredClub #YourAIBestie #FirstSale`,
+flag:'Ask the member for permission first. Source: the Circle post "HANA Is Finally LIVE... And I Got My First Sale!" (Friday Camp Wins, Nov 26).'},
+{d:18,t:'9:00 AM',f:'Carousel',p:'learn',pr:'must',title:'Is this promo real? 5 signs of AI-made scams',hook:'Is this Christmas promo real?',why:'Highly shareable to family group chats, and it builds trust. It ties to the Learning Vault lesson on AI slop.',
+slides:['Is this Christmas promo real? 5 signs it\'s AI-made (and fake)','1. Faces and hands that look too perfect, and weird text on signs and packaging.','2. A "celebrity" video where the lips don\'t quite match the voice.','3. A deal that\'s way too cheap, plus "Today only!", plus pay by GCash to a personal name.','4. A brand-new page with lots of identical comments.','5. Links that almost spell the real brand (shoppe, lazadaa).','Before you pay: check the brand\'s official page, ask AI "Is this a known scam pattern?", and never pay a personal account.','Send this to your titas, lolos and the family GC. 💜'],
+cap:`Bago ka mag-checkout this Christmas, check mo muna kung totoo. 🔍
+
+AI makes fake promos and fake celebrity endorsements look real. Here are 5 signs to watch for, plus what to do before you pay.
+
+Send this to your family GC, lalo na sa mga titas at lolos. Isang share, baka may maligtas na 13th month. 💜
+
+What's the weirdest fake ad you've seen this year? Comment below. 👇
+
+#AIEmpoweredClub #YourAIBestie #AISafety #ScamAlert`},
+{d:19,t:'7:00 PM',f:'Reel',p:'invite',pr:'nice',title:'Meet my AI office',hook:'This is my team\'s morning meeting. Natutulog pa ako.',why:'Reuses the stand-up video from the AI Office webinar invite, a proven hook, and points to AI Office Builder.',
+script:[['0–3s','The AI team stand-up clip (vsl-1080.mp4 from the Nov 20 webinar invite). On screen: "My team\'s morning meeting. I was asleep."'],['3–15s','Jazmine voice-over: "Emma runs our club updates. Jimmy runs camp. Lily handles support. They\'re AI agents, and nothing is sent without my OK."'],['15–25s','Quick pan across the AI office map from the webinar.'],['25–30s','"Gusto mo ng sarili mong AI office? Start with one role. Comment OFFICE."']],
+cap:`This is my team's morning stand-up. Natutulog pa ako. 😴💜
+
+Emma runs our club updates. Jimmy keeps AI Builders Camp organized. Lily helps with support. They're AI agents, and they work with my human team, not instead of them. Nothing is sent, posted or paid without my OK.
+
+I don't have a dashboard. I have an office. And you can build yours, one role at a time.
+
+Want the blueprint? Comment OFFICE and we'll send you the details. 👇
+
+#AIEmpoweredClub #YourAIBestie #AIAgents #ClaudeAI`,
+flag:'Have the AI Office Builder link and price ready for the DM replies.'},
+{d:21,t:'9:00 AM',f:'Carousel',p:'learn',pr:'nice',title:'Prompt of the Week: Christmas messages that don\'t sound like AI',hook:'Christmas messages that don\'t sound copy-pasted',why:'Teaches the brand line: AI Empowered, not powered by AI.',
+slides:['Christmas messages that don\'t sound copy-pasted','Why most AI greetings feel cold: generic words, no shared memory.','Step 1: Give AI one real memory per person.','PROMPT: "Write a short Christmas message for [name], my [client/boss/ninang/barkada]. Something we shared this year: [memory]. Tone: warm, Taglish, max 3 sentences. Don\'t use \'May your holidays be filled with...\'. Give 3 versions."','Step 2: Pick one, then change at least 3 words into your own voice.','For business owners: "Make a version for clients that thanks them for [specific project]."','AI Empowered, not powered by AI. 💜'],
+cap:`Ang "Merry Christmas and a prosperous New Year!" mo... copy-paste ba? 😅
+
+This week's prompt writes short, warm messages for clients, bosses, ninongs and barkada, using one real memory you share with each person.
+
+The rule: AI drafts, you finish. Change at least 3 words so it sounds like you.
+
+Who's the first person you'll send one to? 👇
+
+#AIEmpoweredClub #YourAIBestie #PromptOfTheWeek #ChristmasMessage`},
+{d:23,t:'7:00 PM',f:'Reel',p:'club',pr:'must',title:'Thank you, 2026',hook:'Bestie, thank you for 2026.',why:'Shows the community in one video. Clips from the month\'s events make it.',
+script:[['0–5s','Jazmine to camera: "This year, you showed up."'],['5–20s','Montage: Breakfast Club QC, Build Days in Baguio and QC, Zoom grids, graduation night, Friday Wins screenshots (names blurred).'],['20–28s','Jazmine: "Hindi lang kayo natuto ng AI. You built things, and you cheered for each other."'],['28–32s','"AI Empowered, not powered by AI. Merry Christmas, bestie."']],
+cap:`Bestie, thank you for 2026. 🎄💜
+
+For every breakfast in QC, every Build Day in Baguio and QC, every late-night "Day 1 done!" and every Friday Win, kahit "isa lang ang nag-reply."
+
+You didn't just learn AI this year. You built things, shared them and cheered for each other.
+
+Merry Christmas from all of us at AI Empowered Club. 🎁
+
+#AIEmpoweredClub #YourAIBestie #MerryChristmas`},
+{d:25,t:'9:00 AM',f:'Single image',p:'club',pr:'nice',title:'Maligayang Pasko',hook:'Maligayang Pasko, bestie. 💜',why:'A short, warm greeting. No selling on Christmas Day.',
+slides:['A community photo collage from 2026 events, with "Maligayang Pasko, bestie. 💜" and the AEC logo.'],
+cap:`Maligayang Pasko mula sa AI Empowered Club family! 🎄💜
+
+Today, log off. Kain, tawa, yakap. AI can wait. 😄
+
+#AIEmpoweredClub #YourAIBestie #MaligayangPasko`},
+{d:27,t:'10:00 AM',f:'Carousel',p:'proof',pr:'nice',title:'Our 2026, by the numbers',hook:'Our 2026, by the numbers',why:'Social proof in one post. Members find themselves in it.',
+slides:['Our 2026, by the numbers','Members learning AI together (number from Circle on Dec 26)','Live events, from Zoom to Baguio (count from the Circle calendar)','241 Friday Wins posted in November alone','2 batches of AI Builders Camp graduates','What we\'re proudest of: you kept showing up.','2027: let\'s build more. Start free, link in bio.'],
+cap:`2026, in numbers (and in feelings). 💜
+
+Swipe to see what this community did this year. Our favorite number: 241, the Friday Wins you posted in November alone. 🏆
+
+Which slide are you part of? Tell us below. 👇
+
+Start your 2027 with us, free 👉 members.aiempoweredclub.com/join-free (link in bio)
+
+#AIEmpoweredClub #YourAIBestie #YearInReview`,
+flag:'Slides 2 and 3 need real totals from Circle on Dec 26. "241 Friday Wins in November" is verified from Circle.'},
+{d:28,t:'9:00 AM',f:'Carousel',p:'learn',pr:'must',title:'Prompt of the Week: your 2027 plan in one conversation',hook:'Plan your 2027 in one conversation with AI',why:'The most-saved kind of post in the last week of the year. It ties to Mind Freedom and the free challenge.',
+slides:['Plan your 2027 in one conversation with AI','Step 1: Look back at 2026: 3 wins, 3 lessons, 1 thing to stop.','PROMPT, part 1: "Interview me like a kind but honest coach about my 2026. Ask one question at a time, 7 questions max, about my work, money, health, family and learning."','PROMPT, part 2: "Now help me choose 3 goals for 2027 (not 10). For each: why it matters, the first step this week, and what I\'ll say no to."','Step 3: Turn your first goal into a 7-day plan.','Is learning AI one of your goals? Day 1 of our free challenge is waiting.','Save + start tonight.'],
+cap:`Hindi mo kailangan ng 10 New Year's resolutions. Tatlo lang, with a first step this week. ✨
+
+This week's prompt turns AI into a kind but honest coach. It interviews you about 2026, then helps you pick 3 goals for 2027 and what to say no to.
+
+Tip: Answer the questions out loud with voice mode. Mas totoo ang sagot. 🎙️
+
+What's one word for your 2027? Drop it below. 👇
+
+#AIEmpoweredClub #YourAIBestie #PromptOfTheWeek #2027Goals`},
+{d:29,t:'7:00 PM',f:'Reel',p:'invite',pr:'must',title:'New Year\'s resolution: matuto ng AI',hook:'Kung "matuto ng AI" ulit ang resolution mo...',why:'Turns New Year intent into challenge sign-ups for Jan 1.',
+script:[['0–3s','Jazmine: "Kung \'matuto ng AI\' ulit ang New Year\'s resolution mo..."'],['3–12s','"...this time, don\'t start with a 3-hour tutorial. Start with 15 minutes a day for 7 days."'],['12–22s','Quick montage of the 7 days (lesson screens).'],['22–30s','Members\' "Day 7 done" posts, names blurred. On screen: "Start Jan 1. Free."']],
+cap:`Kung "matuto ng AI" ulit ang New Year's resolution mo, let's make 2027 the year you actually finish. 💜
+
+Join our free 7-Day AI Empowered Challenge and start on January 1:
+🗓️ 7 days
+⏱️ about 15 minutes a day
+🇵🇭 Taglish, for total beginners
+
+Comment 2027 and we'll send you the link, or tap the link in bio.
+
+#AEC7Day #AIEmpoweredClub #YourAIBestie #NewYearGoals`},
+{d:31,t:'10:00 AM',f:'Carousel',p:'invite',pr:'nice',title:'Your Day 1 is tomorrow',hook:'Bukas, Day 1. 🎆',why:'A last reminder, and a simple action for Jan 1.',
+slides:['Bukas, Day 1. 🎆','The 7 days: What AI is · Free tools · First good prompt · AI at work · AI at home · AI for money and learning · The 4 Freedoms','Tomorrow, post "Day 1 done! #AEC7Day" in Challenge Wins. We\'ll cheer for you.'],
+cap:`Bukas, Day 1. 🎆
+
+New year, new skill: start the free 7-Day AI Empowered Challenge on January 1 and post "Day 1 done! #AEC7Day" in Challenge Wins. We'll be there to cheer.
+
+Happy New Year, bestie. See you on the other side. 💜
+
+Join free 👉 members.aiempoweredclub.com/join-free (link in bio)
+
+#AEC7Day #AIEmpoweredClub #YourAIBestie #HappyNewYear`}
+];
+const EV={3:'AI OS Part 4 (live class)',4:'NVIDIA AI Campout',6:'AI Build Day QC',10:'ABC graduation + Christmas party',20:'AEC Bingo closes',24:'Noche Buena',25:'Christmas',30:'Rizal Day',31:'New Year\'s Eve'};
+const lg2=Object.values(P).map(t=>`<span><i style="background:${t.c}"></i>${t.n}</span>`).join('');
+document.getElementById('legend2').innerHTML=lg2;
+const wd=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+let cal=wd.map(w=>`<div class="h">${w}</div>`).join('');
+const first=1; /* Dec 1 2026 is a Tuesday: one blank Monday */
+cal+='<div class="c off empty"></div>';
+for(let d=1;d<=31;d++){
+  const ps=X.filter(x=>x.d===d);
+  const ev=EV[d]?`<span class="ev">${esc(EV[d])}</span>`:'';
+  const chips=ps.map(x=>`<a class="chip" href="#p${x.d}" style="--c:${P[x.p].c}">${esc(x.f)}: ${esc(x.title)}</a>`).join('');
+  const done=d===2?`<span class="ev">Posted: Build Day QC carousel</span>`:'';
+  cal+=`<div class="c${!ps.length&&!ev&&!done?' empty':''}"><span class="n">Dec ${d}</span><div>${ev}${done}${chips}</div></div>`;
+}
+cal+='<div class="c off empty"></div><div class="c off empty"></div><div class="c off empty"></div>';
+document.getElementById('cal').innerHTML=cal;
+
+const day=d=>wd[(new Date(2026,11,d).getDay()+6)%7];
+const card=x=>{
+  const c=P[x.p].c,reel=x.f==='Reel';
+  const body=x.script?`<div class="blk"><h4>Reel script (30 to 35 seconds, 9:16)</h4><ol>${x.script.map(s=>`<li><b>${esc(s[0])}</b> ${esc(s[1])}</li>`).join('')}</ol></div>`:`<div class="blk"><h4>${x.slides.length>1?'Slides':'Design'}</h4><ol>${x.slides.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>`;
+  return `<article class="post" id="p${x.d}" data-p="${x.p}">
+  <div class="phone"><div class="ph"><span class="av">AEC</span>aiempoweredclub</div>
+  <div class="tile${reel?' reel':''}" style="--c:${c}">${reel?'<span class="play"></span>':''}<span class="k">${esc(P[x.p].n)}</span><span class="hk">${esc(x.hook)}</span><span class="ft"><span>AI Empowered Club</span>${reel?'<span>Reel</span>':`<span class="dots">${(x.slides||[]).slice(0,7).map(()=>'<i></i>').join('')}</span>`}</span></div>
+  <div class="cap"><b>aiempoweredclub</b> ${esc(x.cap)}</div></div>
+  <div>
+    <div class="meta"><b>${day(x.d)}, Dec ${x.d} · ${esc(x.t)}</b><span class="tag" style="--c:${c}">${esc(P[x.p].n)}</span><span>${esc(x.f)}</span><span>IG + FB</span><span class="prio ${x.pr}">${x.pr==='must'?'Must post':'If there\'s time'}</span></div>
+    <h3>${esc(x.title)}</h3><p class="why">${esc(x.why)}</p>
+    ${body}
+    <div class="blk"><h4>Caption</h4><div class="copy"><button type="button" data-d="${x.d}">Copy caption</button>${esc(x.cap)}</div></div>
+    ${x.flag?`<div class="flag">${esc(x.flag)}</div>`:''}
+  </div></article>`;
+};
+const list=document.getElementById('list');
+list.innerHTML=X.map(card).join('');
+const f=document.getElementById('filters');
+const opts=[['all','All 19']].concat(Object.entries(P).map(([k,v])=>[k,v.n+' ('+X.filter(x=>x.p===k).length+')']));
+f.innerHTML=opts.map(o=>`<button type="button" data-f="${o[0]}" aria-pressed="${o[0]==='all'}">${esc(o[1])}</button>`).join('');
+f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;f.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));list.querySelectorAll('.post').forEach(p=>{p.hidden=b.dataset.f!=='all'&&p.dataset.p!==b.dataset.f;});});
+list.addEventListener('click',async e=>{const b=e.target.closest('button[data-d]');if(!b)return;const x=X.find(y=>y.d==b.dataset.d);try{await navigator.clipboard.writeText(x.cap);b.textContent='Copied';}catch(err){b.textContent='Select and copy';}setTimeout(()=>b.textContent='Copy caption',1800);});
+}
+</script>
