@@ -39,7 +39,14 @@ if ((process.env.HTTPS_PROXY || process.env.https_proxy) && !process.env.NODE_US
 }
 
 const envFile = path.join(__dirname, '.env');
-if (fs.existsSync(envFile)) process.loadEnvFile(envFile);
+// A local .env (git-ignored) wins over the environment's variables, so a fresh
+// token saved here works at once, before the session restarts.
+if (fs.existsSync(envFile)) {
+  for (const line of fs.readFileSync(envFile, 'utf8').split('\n')) {
+    const m = line.match(/^\s*([A-Z_][A-Z0-9_]*)\s*=\s*(.*)\s*$/);
+    if (m) process.env[m[1]] = m[2];
+  }
+}
 
 const PLATFORMS = ['facebook', 'instagram'];
 
