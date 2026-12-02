@@ -58,6 +58,15 @@ function createClient({
   }
 
   // With a Page token, /me is the Page itself.
+  // With a person's user token that has this Page ticked, the Page's own
+  // token. (me/accounts can be empty for business-owned Pages without the
+  // business_management permission, but asking for the Page directly works.)
+  async function pageTokenFromUser() {
+    const data = await call('GET', String(pageId), { fields: 'access_token' });
+    if (!data.access_token) throw new Error('This token cannot get a Page token for this Page.');
+    return data.access_token;
+  }
+
   async function whoAmI() {
     const me = await call('GET', 'me', { fields: 'id,name' });
     return { ...me, matchesPage: me.id === String(pageId) };
@@ -248,7 +257,7 @@ function createClient({
     return call('GET', mediaId, { fields: 'caption,timestamp,permalink,media_type' });
   }
 
-  return { whoAmI, publish, show, remove, instagramAccount, hostImage, publishFacebookStories, publishInstagram, publishInstagramStories, publishInstagramReel, pageVideoSource, showInstagram };
+  return { whoAmI, pageTokenFromUser, publish, show, remove, instagramAccount, hostImage, publishFacebookStories, publishInstagram, publishInstagramStories, publishInstagramReel, pageVideoSource, showInstagram };
 }
 
 function normalize(post) {

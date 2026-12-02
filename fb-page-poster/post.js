@@ -81,12 +81,23 @@ async function main() {
     process.exit(1);
   }
 
-  const fb = createClient({
+  const opts0 = {
     pageId: process.env.FB_PAGE_ID,
-    token: process.env.FB_PAGE_ACCESS_TOKEN,
     version: process.env.FB_GRAPH_VERSION || undefined,
     igUserId: process.env.IG_USER_ID || undefined,
-  });
+  };
+  let fb = createClient({ ...opts0, token: process.env.FB_PAGE_ACCESS_TOKEN });
+  // If the saved token is a person's user token (it has the Page ticked),
+  // swap it for the Page's own token. A long-lived user token gives a Page
+  // token that never expires.
+  const me = await fb.whoAmI().catch(() => null);
+  if (me && !me.matchesPage) {
+    const pageToken = await fb.pageTokenFromUser().catch(() => null);
+    if (pageToken) {
+      fb = createClient({ ...opts0, token: pageToken });
+      if (command === 'check') console.log(`Note: the saved token is ${me.name}'s user token; using the Page token it gives instead.`);
+    }
+  }
 
   if (command === 'check') {
     const me = await fb.whoAmI();
