@@ -840,7 +840,9 @@
       "facebook"
     ],
     "spec": "content/events/ai-build-day-qc-reminder.json",
-    "plan": "Event reminder: AI Build Day QC"
+    "plan": "Event reminder: AI Build Day QC",
+    "facebook_id": "1231207646740791_122142527781391416",
+    "facebook_sent_at": "2026-12-02T10:40:32.909Z"
   },
   {
     "text": "⏳ 4 days to go! AI Build Day QC is this Sunday.\n\nBuild your own website, app, or CRM in one afternoon. No coding needed. 💻✨\n\n📍 Highgrounds, Quezon City\n🗓️ Sunday, December 6 · 12:00 to 5:00 PM\n🎟️ ₱2,499 per seat · only 50 seats\n\nIn partnership with TNC.\n\nReserve your seat before it's full 👉 aibuildday.live/qc\n\n#AIBuildDay #AIEmpoweredClub #YourAIBestie",
@@ -867,6 +869,8 @@
     "highlight": "Events",
     "note": "AI Build Day QC reminder Story",
     "instagram_id": "18110624390194358",
-    "instagram_sent_at": "2026-12-02T10:18:52.566Z"
+    "instagram_sent_at": "2026-12-02T10:18:52.566Z",
+    "facebook_id": "1163773876107919",
+    "facebook_sent_at": "2026-12-02T10:40:37.945Z"
   }
 ]
