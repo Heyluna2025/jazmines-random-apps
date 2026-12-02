@@ -525,6 +525,54 @@
     "instagram_sent_at": "2026-11-28T01:03:06.404Z"
   },
   {
+    "text": "🚀 AI Build Day QC is happening this Sunday, December 6!\n\nBuild your own website, app, or CRM in one afternoon. No coding needed. 💻✨\n\n📍 Highgrounds, Quezon City\n🗓️ Sunday, December 6 · 12:00 to 5:00 PM\n🎟️ ₱2,499 per seat\n⚠️ Only 50 seats\n\nIn partnership with TNC.\n\nRegistration is open. Reserve your seat 👉 aibuildday.live/qc\n\n#AIBuildDay #AIEmpoweredClub #YourAIBestie",
+    "images": [
+      "graphics/events/2026-12-02-ai-build-day-qc-01.png",
+      "graphics/events/2026-12-02-ai-build-day-qc-02.png",
+      "graphics/events/2026-12-02-ai-build-day-qc-03.png",
+      "graphics/events/2026-12-02-ai-build-day-qc-04.png"
+    ],
+    "platforms": [
+      "facebook"
+    ],
+    "at": "2026-12-02T12:00+08:00",
+    "spec": "content/events/ai-build-day-qc.json",
+    "plan": "Event: AI Build Day QC",
+    "facebook_id": "1231207646740791_122142452631391416",
+    "facebook_sent_at": "2026-12-02T01:01:52.186Z"
+  },
+  {
+    "text": "🚀 AI Build Day QC is happening this Sunday, December 6!\n\nBuild your own website, app, or CRM in one afternoon. No coding needed. 💻✨\n\n📍 Highgrounds, Quezon City\n🗓️ Sunday, December 6 · 12:00 to 5:00 PM\n🎟️ ₱2,499 per seat\n⚠️ Only 50 seats\n\nIn partnership with TNC.\n\nRegistration is open. Reserve your seat 👉 aibuildday.live/qc\n\n#AIBuildDay #AIEmpoweredClub #YourAIBestie",
+    "images": [
+      "graphics/events/2026-12-02-ai-build-day-qc-01.png",
+      "graphics/events/2026-12-02-ai-build-day-qc-02.png",
+      "graphics/events/2026-12-02-ai-build-day-qc-03.png",
+      "graphics/events/2026-12-02-ai-build-day-qc-04.png"
+    ],
+    "platforms": [
+      "instagram"
+    ],
+    "at": "2026-12-02T12:00+08:00",
+    "spec": "content/events/ai-build-day-qc.json",
+    "plan": "Event: AI Build Day QC"
+  },
+  {
+    "story": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ],
+    "at": "2026-12-02T12:00+08:00",
+    "images": [
+      "graphics/stories-public/ai-build-day-qc/story-01.jpg",
+      "graphics/stories-public/ai-build-day-qc/story-02.jpg",
+      "graphics/stories-public/ai-build-day-qc/story-03.jpg",
+      "graphics/stories-public/ai-build-day-qc/story-04.jpg"
+    ],
+    "highlight": "Events",
+    "note": "AI Build Day QC Stories"
+  },
+  {
     "story": true,
     "platforms": [
       "facebook",
