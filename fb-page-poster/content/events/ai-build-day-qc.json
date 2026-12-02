@@ -6,11 +6,11 @@
     "facebook",
     "instagram"
   ],
-  "caption": "🚀 AI Build Day QC is happening this Sunday, December 6!\n\nBuild your own website, app, or CRM in one afternoon. No coding needed. 💻✨\n\n📍 Live, in person at Highgrounds, Quezon City\n🗓️ Sunday, December 6 · 12:00 to 5:00 PM\n🎟️ ₱2,499 per seat\n⚠️ Only 50 seats\n\nIn partnership with TNC.\n\nRegistration is open. Reserve your seat 👉 aibuildday.live/qc\n\n#AIBuildDay #AIEmpoweredClub #YourAIBestie",
+  "caption": "🚀 AI Build Day QC is happening this Sunday, December 6!\n\nBuild your own website, app, or CRM in one afternoon. No coding needed. 💻✨\n\n📍 Highgrounds, Quezon City\n🗓️ Sunday, December 6 · 12:00 to 5:00 PM\n🎟️ ₱2,499 per seat\n⚠️ Only 50 seats\n\nIn partnership with TNC.\n\nRegistration is open. Reserve your seat 👉 aibuildday.live/qc\n\n#AIBuildDay #AIEmpoweredClub #YourAIBestie",
   "slides": [
     {
       "layout": "cover",
-      "tag": "Live, in person · QC",
+      "tag": "Highgrounds · Quezon City",
       "title": "AI Build Day\n*QC*",
       "subtitle": "Build your own website, app, or CRM in one afternoon. No coding needed."
     },
@@ -35,7 +35,7 @@
         {
           "icon": "calendar",
           "title": "Sunday, Dec 6 · 12 to 5 PM",
-          "text": "Live, in person at Highgrounds, Quezon City."
+          "text": "At Highgrounds, Quezon City."
         },
         {
           "icon": "users",
