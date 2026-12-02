@@ -1,0 +1,44 @@
+{
+  "post": "Event · AI Build Day QC announcement (event Sun Dec 6; details from the aibuildday.live/qc page)",
+  "when": "2026-12-02 (Wed)",
+  "brand": "aec",
+  "platforms": ["facebook", "instagram"],
+  "caption": "🚀 AI Build Day QC is happening this Sunday, December 6!\n\nBuild your own website, app, or CRM in one afternoon. No coding needed. 💻✨\n\n📍 Live, in person, in Quezon City\n🗓️ Sunday, December 6\n🎟️ ₱2,499 per seat\n⚠️ Only 50 seats\n\nIn partnership with TNC.\n\nRegistration is open. Reserve your seat 👉 aibuildday.live/qc\n\n#AIBuildDay #AIEmpoweredClub #YourAIBestie",
+  "slides": [
+    {
+      "layout": "cover",
+      "tag": "Live, in person · QC",
+      "title": "AI Build Day\n*QC*",
+      "subtitle": "Build your own website, app, or CRM in one afternoon. No coding needed."
+    },
+    {
+      "layout": "bullets",
+      "theme": "light",
+      "kicker": "In one afternoon",
+      "title": "Build your *own*",
+      "icon": "rocket",
+      "items": [
+        "Website",
+        "App",
+        "CRM for your business",
+        "No coding needed"
+      ]
+    },
+    {
+      "layout": "steps",
+      "kicker": "Event details",
+      "title": "Save the date",
+      "steps": [
+        { "icon": "calendar", "title": "Sunday, December 6", "text": "Live, in person in Quezon City." },
+        { "icon": "users", "title": "Only 50 seats", "text": "Registration is open now." },
+        { "icon": "wallet", "title": "₱2,499 per seat", "text": "In partnership with TNC." }
+      ]
+    },
+    {
+      "layout": "cta",
+      "title": "Reserve\n*your seat.*",
+      "body": "Only 50 seats. Registration is open at aibuildday.live/qc",
+      "button": "aibuildday.live/qc"
+    }
+  ]
+}
