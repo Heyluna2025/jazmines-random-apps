@@ -712,7 +712,9 @@
     ],
     "at": "2026-12-03T09:00+08:00",
     "spec": "content/week4/ask-the-team.json",
-    "plan": "Week 4 Thu: ask the ABC team"
+    "plan": "Week 4 Thu: ask the ABC team",
+    "instagram_id": "18112573997344566",
+    "instagram_sent_at": "2026-12-03T01:03:49.697Z"
   },
   {
     "story": true,
@@ -728,7 +730,11 @@
       "graphics/stories-public/ask-the-team/story-04.jpg"
     ],
     "highlight": "FAQ",
-    "note": "Ask the ABC team Stories"
+    "note": "Ask the ABC team Stories",
+    "facebook_id": "1215174377630614,5505335759692191,983977924457244,1935386464568761",
+    "facebook_sent_at": "2026-12-03T01:04:04.244Z",
+    "instagram_id": "18202844041388117,18001550316105163,18120062555585756,18136273561685770",
+    "instagram_sent_at": "2026-12-03T01:04:36.587Z"
   },
   {
     "story": true,
