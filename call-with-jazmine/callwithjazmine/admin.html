@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Call settings · Call with Jazmine</title>
+  <meta name="theme-color" content="#07050D">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/callwithjazmine/style.css">
+</head>
+<body class="admin">
+  <div class="wrap">
+    <header class="top">
+      <img src="https://aibuilderscamp.ph/logo.png" alt="AI Builders Camp" width="93" height="36">
+      <a href="/callwithjazmine">Open booking page →</a>
+    </header>
+    <p class="eyebrow">Call with Jazmine · settings</p>
+    <h1>Your <span class="accent">call window</span></h1>
+    <div id="flash" role="status" aria-live="polite"></div>
+
+    <form id="login" class="step" hidden>
+      <h2>Sign in</h2>
+      <div class="field">
+        <label for="pw">Admin password</label>
+        <input id="pw" type="password" autocomplete="current-password" required>
+      </div>
+      <button class="btn" type="submit">Sign in</button>
+    </form>
+
+    <div id="app" hidden>
+      <section class="step" aria-labelledby="h-cal">
+        <h2 id="h-cal">Calendars</h2>
+        <p class="hint">Booked calls are added to the first connected calendar, and everyone on this list is invited. Both calendars are checked so nobody books over a meeting.</p>
+        <div id="calendars"></div>
+        <div id="problems"></div>
+        <details style="margin-top:12px">
+          <summary>Google setup details</summary>
+          <p class="hint">Storage: <span id="storage"></span><br>Google sign-in key: <span id="gconf"></span><br>Redirect URL to add in Google Cloud: <code id="redirect"></code></p>
+        </details>
+      </section>
+
+      <form id="settings" class="step" aria-labelledby="h-win">
+        <h2 id="h-win">When people can book</h2>
+        <p class="hint">Times are in <strong id="tzname">Asia/Manila</strong>. Each window is cut into <span id="slotlen">15</span>-minute calls.</p>
+
+        <fieldset class="field">
+          <legend style="font-size:16px;font-weight:600;margin-bottom:6px">Days</legend>
+          <div class="daypick" id="days"></div>
+        </fieldset>
+
+        <div class="field">
+          <span style="display:block;font-weight:600;margin-bottom:6px">Daily window(s)</span>
+          <div id="windows"></div>
+          <button type="button" class="btn ghost small" id="addwin">+ Add another window</button>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label for="slotMinutes">Call length (minutes)</label>
+            <select id="slotMinutes"><option>10</option><option>15</option><option>20</option><option>30</option><option>45</option><option>60</option></select>
+          </div>
+          <div class="field">
+            <label for="bufferMinutes">Gap around other meetings (minutes)</label>
+            <input id="bufferMinutes" type="number" min="0" max="60">
+          </div>
+          <div class="field">
+            <label for="minNoticeHours">Minimum notice (hours)</label>
+            <input id="minNoticeHours" type="number" min="0" max="168">
+          </div>
+          <div class="field">
+            <label for="daysAhead">How far ahead people can book (days)</label>
+            <input id="daysAhead" type="number" min="1" max="60">
+          </div>
+          <div class="field">
+            <label for="maxPerDay">Max calls per day <span class="opt">(0 = no limit)</span></label>
+            <input id="maxPerDay" type="number" min="0" max="50">
+          </div>
+          <div class="field">
+            <label for="timezone">Your time zone</label>
+            <input id="timezone" type="text">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="blockedDates">Days off <span class="opt">(one date per line, like 2026-12-25)</span></label>
+          <textarea id="blockedDates" rows="3"></textarea>
+        </div>
+
+        <h2 style="margin-top:8px">Call options</h2>
+        <div class="field">
+          <span style="display:block;font-weight:600;margin-bottom:6px">🇵🇭 People in the Philippines can choose</span>
+          <div class="checks row" id="m-ph"></div>
+        </div>
+        <div class="field">
+          <span style="display:block;font-weight:600;margin-bottom:6px">🌏 People outside the Philippines can choose</span>
+          <div class="checks row" id="m-os"></div>
+        </div>
+        <div class="field">
+          <label for="zoomLink">Your Zoom link</label>
+          <input id="zoomLink" type="text" placeholder="https://us06web.zoom.us/j/1234567890?pwd=…">
+          <span class="help">Your personal meeting room link. Zoom only shows up as an option once this is filled in.</span>
+        </div>
+        <div class="field">
+          <label for="messengerLink">Your Messenger link</label>
+          <input id="messengerLink" type="text" placeholder="https://m.me/yourpage">
+          <span class="help">Shown to PH guests after they book so they can say hi first. That way your call lands in their main inbox, not message requests.</span>
+        </div>
+
+        <h2 style="margin-top:8px">Page text</h2>
+        <div class="field"><label for="headline">Headline</label><input id="headline" type="text" maxlength="120"></div>
+        <div class="field"><label for="intro">Intro</label><textarea id="intro" maxlength="600"></textarea></div>
+
+        <button class="btn" type="submit" id="save">Save settings</button>
+      </form>
+
+      <section class="step" aria-labelledby="h-up">
+        <h2 id="h-up">Upcoming calls</h2>
+        <p class="hint" id="opencount"></p>
+        <div id="upcoming"></div>
+      </section>
+
+      <p style="text-align:center"><button type="button" class="linkbtn" id="logout">Sign out</button></p>
+    </div>
+  </div>
+  <script src="/callwithjazmine/admin.js" defer></script>
+</body>
+</html>

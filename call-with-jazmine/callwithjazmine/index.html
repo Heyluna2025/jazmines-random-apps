@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Call with Jazmine · AI Builders Camp</title>
+  <meta name="description" content="Book a free 15-minute call with Jazmine de Luna. Messenger for the Philippines; Google Meet, Zoom or WhatsApp if you're abroad.">
+  <meta name="theme-color" content="#07050D">
+  <meta property="og:title" content="Book a 15-minute call with Jazmine">
+  <meta property="og:description" content="Pick a time that works for you. Messenger for PH, Google Meet, Zoom or WhatsApp if you're overseas.">
+  <meta property="og:image" content="https://aibuilderscamp.ph/og-image.png">
+  <link rel="icon" href="https://aibuilderscamp.ph/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/callwithjazmine/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to booking</a>
+  <div class="wrap">
+    <header class="top">
+      <a href="https://www.aibuilderscamp.ph/" aria-label="AI Builders Camp home"><img src="https://aibuilderscamp.ph/logo.png" alt="AI Builders Camp" width="93" height="36"></a>
+    </header>
+
+    <main id="main">
+      <p class="eyebrow">AI Builders Camp · 1-on-1 call</p>
+      <h1 id="headline">Book a 15-minute call with <span class="accent">Jazmine</span></h1>
+      <p class="lede" id="intro">Pick a time that works for you. I open a short window every day for quick calls with builders, students and partners.</p>
+      <ul class="facts" aria-label="About this call">
+        <li id="fact-length">15 minutes</li>
+        <li>Free</li>
+        <li>Messenger in PH · Meet, Zoom or WhatsApp abroad</li>
+      </ul>
+
+      <div id="status" role="status" aria-live="polite"></div>
+
+      <form id="booking" novalidate hidden>
+        <!-- Step 1 -->
+        <section class="step" aria-labelledby="s1">
+          <fieldset>
+            <legend id="s1"><span class="num" aria-hidden="true">1</span> Where are you right now?</legend>
+            <p class="hint" id="region-hint">This tells us the easiest way to reach you.</p>
+            <div class="choices two">
+              <label class="choice">
+                <input type="radio" name="region" value="ph">
+                <span class="card"><span class="icon" aria-hidden="true">🇵🇭</span><span><span class="title">In the Philippines</span><span class="sub" id="ph-sub">We'll call you on Messenger</span></span></span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="region" value="overseas">
+                <span class="card"><span class="icon" aria-hidden="true">🌏</span><span><span class="title">Outside the Philippines</span><span class="sub" id="os-sub">Google Meet, Zoom or WhatsApp</span></span></span>
+              </label>
+            </div>
+          </fieldset>
+        </section>
+
+        <!-- Step 2 -->
+        <section class="step" id="step-method" aria-labelledby="s2" hidden>
+          <fieldset>
+            <legend id="s2"><span class="num" aria-hidden="true">2</span> How do you want to talk?</legend>
+            <p class="hint">Choose the app that's easiest for you.</p>
+            <div class="choices" id="methods"></div>
+          </fieldset>
+        </section>
+
+        <!-- Step 3 -->
+        <section class="step" id="step-time" aria-labelledby="s3" hidden>
+          <h2 id="s3"><span class="num" aria-hidden="true">3</span> Pick a time</h2>
+          <div class="tzline">
+            <span>Times are shown in</span>
+            <label class="sr" for="tz">Your time zone</label>
+            <select id="tz"></select>
+          </div>
+          <div id="slots-area">
+            <div class="loading"><span class="spinner" aria-hidden="true"></span> Checking Jazmine's calendar…</div>
+          </div>
+        </section>
+
+        <!-- Step 4 -->
+        <section class="step" id="step-details" aria-labelledby="s4" hidden>
+          <h2 id="s4"><span class="num" aria-hidden="true">4</span> Your details</h2>
+          <div class="summary" id="summary" aria-live="polite"></div>
+          <div id="form-error" class="notice error" role="alert" hidden></div>
+
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required maxlength="80">
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200">
+            <span class="help">We'll send the calendar invite here.</span>
+          </div>
+          <div class="field" id="f-phone" hidden>
+            <label for="phone">WhatsApp number</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+1 415 555 0100" maxlength="24">
+            <span class="help">Include your country code. Jazmine will call this number on WhatsApp.</span>
+          </div>
+          <div class="field" id="f-messenger" hidden>
+            <label for="messenger">Your Facebook name or profile link</label>
+            <input id="messenger" name="messenger" type="text" placeholder="facebook.com/yourname" maxlength="200">
+            <span class="help">So Jazmine knows who to call on Messenger.</span>
+          </div>
+          <div class="field">
+            <label for="topic">What would you like to talk about? <span class="opt">(optional)</span></label>
+            <textarea id="topic" name="topic" maxlength="600"></textarea>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="website">Leave this empty</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <button class="btn" type="submit" id="submit">Book my call</button>
+        </section>
+      </form>
+
+      <section class="step done" id="done" hidden tabindex="-1" aria-labelledby="done-h"></section>
+    </main>
+
+    <footer>
+      <p>Need help? Email <a href="mailto:hey@gotoluna.com">hey@gotoluna.com</a> · <a href="https://www.aibuilderscamp.ph/">AI Builders Camp</a></p>
+    </footer>
+  </div>
+  <script src="/callwithjazmine/app.js" defer></script>
+</body>
+</html>
