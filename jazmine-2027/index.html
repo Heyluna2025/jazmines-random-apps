@@ -254,11 +254,11 @@ const DEFAULT = () => ({
   word: '',
   cats: [
     {id: uid(), name: 'Business', goals: [
-      {id: uid(), text: 'Revenue', type: 'number', target: 100000000, unit: '$', pin: true, logs: [], due: '', why: ''}]},
+      {id: uid(), text: 'Revenue', type: 'number', target: 100000000, unit: '₱', pin: true, logs: [], due: '', why: ''}]},
     {id: uid(), name: 'Wealth', goals: [
-      {id: uid(), text: 'Savings', type: 'number', target: 10000000, unit: '$', pin: true, logs: [], due: '', why: ''}]},
+      {id: uid(), text: 'Savings', type: 'number', target: 10000000, unit: '₱', pin: true, logs: [], due: '', why: ''}]},
     {id: uid(), name: 'Credit', goals: [
-      {id: uid(), text: 'Clear credit card debt', type: 'number', target: null, unit: '$', pin: true, logs: [], due: '', why: 'Log every payment. Set the target to your total balance today.'},
+      {id: uid(), text: 'Clear credit card debt', type: 'number', target: null, unit: '₱', pin: true, logs: [], due: '', why: 'Log every payment. Set the target to your total balance today.'},
       {id: uid(), text: 'Get approved for a credit card', type: 'check', done: false, pin: true, logs: [], due: '', why: 'Comes after the debt is cleared.'}]},
   ],
   board: []
@@ -329,8 +329,8 @@ $('#wordInput').addEventListener('input', e => { state.word = e.target.value; sa
 /* ---------- goals ---------- */
 const Y0 = new Date(2027, 0, 1), Y1 = new Date(2027, 11, 31, 23, 59);
 const fmt = n => (+n).toLocaleString(undefined, {maximumFractionDigits: 2});
-const amt = (g, n) => /^[$€£]$/.test(g.unit.trim()) ? g.unit.trim() + fmt(n) : `${fmt(n)} ${g.unit}`.trim();
-const isCur = g => /^[$€£]$/.test((g.unit || '').trim());
+const amt = (g, n) => /^([A-Z]{0,3}[$€£₱]|PHP|MXN)$/.test(g.unit.trim()) ? g.unit.trim() + fmt(n) : `${fmt(n)} ${g.unit}`.trim();
+const isCur = g => /^([A-Z]{0,3}[$€£₱]|PHP|MXN)$/.test((g.unit || '').trim());
 const short = (g, n) => { const v = Math.abs(n) >= 10000 ? new Intl.NumberFormat('en-US', {notation: 'compact', maximumFractionDigits: 1}).format(n) : fmt(n); return isCur(g) ? g.unit.trim() + v : v; };
 const today = () => new Date().toISOString().slice(0, 10);
 const prettyDate = d => new Date(d + 'T12:00').toLocaleDateString(undefined, {month: 'short', day: 'numeric'});
