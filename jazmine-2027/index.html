@@ -74,6 +74,49 @@ main{max-width:1100px;margin:0 auto;padding:24px}
 .tile.quote .q{font-family:Fraunces,serif;font-style:italic;font-size:22px;line-height:1.3;outline:none}
 .tile .x{position:absolute;top:6px;right:6px;background:rgba(255,255,255,.9);border-radius:99px;width:26px;height:26px;color:var(--ink)}
 .tile.quote .x{background:rgba(255,255,255,.15);color:#fff}
+.gbody{flex:1;min-width:0;cursor:pointer}
+.gbody:hover .t{color:var(--accent)}
+.mini{height:5px;background:#ece3da;border-radius:99px;overflow:hidden;margin:6px 0 4px}
+.mini i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.goal.done .mini i{background:var(--ok)}
+.meta{font-size:12px;color:var(--soft);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pill{padding:1px 8px;border-radius:99px;font-size:11px;font-weight:600;background:#efe7df;color:var(--soft)}
+.pill.ok{background:#e1ebdf;color:var(--ok)}
+.pill.bad{background:#f6e0d7;color:var(--accent)}
+.activity{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px}
+.activity h2{font-size:20px;margin-bottom:8px}
+.act{display:flex;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.act:first-of-type{border-top:0}
+.act .d{color:var(--soft);width:64px;flex:none}
+.act b{font-weight:600}
+/* goal sheet */
+.modal{position:fixed;inset:0;background:rgba(42,36,32,.45);display:flex;justify-content:flex-end;z-index:10}
+.sheet{background:var(--bg);width:min(480px,100%);height:100%;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:18px;box-shadow:-8px 0 30px rgba(0,0,0,.15)}
+.sheet-h{display:flex;gap:10px;align-items:flex-start}
+.sheet-h input{flex:1;font-family:Fraunces,serif;font-size:26px;font-weight:600;border:0;background:none;outline:none;min-width:0}
+.close{font-size:28px;line-height:1;color:var(--soft);padding:0 4px}
+.seg{display:flex;gap:4px;background:#ece3da;padding:4px;border-radius:12px}
+.seg button{flex:1;padding:8px;border-radius:9px;font-size:14px;font-weight:500;color:var(--soft)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--soft);text-transform:uppercase;letter-spacing:.08em}
+.f input,.f textarea,.logrow input{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--card);outline:none;font-size:15px;text-transform:none;letter-spacing:0;color:var(--ink)}
+.f input:focus,.f textarea:focus,.logrow input:focus{border-color:var(--accent)}
+.f.full{grid-column:1/-1}
+.f{min-width:0}
+.f input,.f textarea{width:100%}
+.f textarea{resize:vertical;min-height:70px}
+.big{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.big .n{font-family:Fraunces,serif;font-size:34px;font-weight:600}
+.big .n small{font-size:16px;color:var(--soft);font-weight:400}
+.big .bar{margin:10px 0}
+.logrow{display:flex;gap:8px}
+.logrow input{min-width:0}
+.logrow .amt{width:110px;flex:none}
+.logrow .note{flex:1}
+.hist .act .v{width:70px;flex:none;font-weight:600}
+.hist .act .nt{flex:1;color:var(--ink)}
+.danger{color:var(--accent);font-size:14px;align-self:flex-start;margin-top:auto}
 .empty{text-align:center;color:var(--soft);padding:60px 20px;border:2px dashed var(--line);border-radius:16px}
 footer{max-width:1100px;margin:30px auto;padding:0 24px 40px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;color:var(--soft);font-size:13px}
 footer .sp{flex:1}
@@ -111,6 +154,7 @@ footer .sp{flex:1}
     <section id="goals">
       <div class="progress"><div class="bar"><i id="barFill"></i></div><span id="progText"></span></div>
       <div class="cats" id="cats"></div>
+      <div class="activity hidden" id="activity"><h2>Recent progress</h2><div id="actList"></div></div>
     </section>
 
     <section id="board" class="hidden">
@@ -130,6 +174,31 @@ footer .sp{flex:1}
     <label class="btn ghost">Restore backup<input type="file" id="importIn" accept=".json" hidden></label>
     <button class="btn ghost" id="lockBtn">Lock</button>
   </footer>
+</div>
+<div class="modal hidden" id="modal">
+  <div class="sheet">
+    <div class="sheet-h"><input id="mName" maxlength="200"><button class="close" id="mClose">×</button></div>
+    <div class="seg" id="mType"><button data-type="check">Done / not done</button><button data-type="number">Number target</button></div>
+    <div class="fields">
+      <label class="f num"><span>Target</span><input id="mTarget" type="number" inputmode="decimal" placeholder="e.g. 24"></label>
+      <label class="f num"><span>Unit</span><input id="mUnit" placeholder="books, $, miles…" maxlength="20"></label>
+      <label class="f full"><span>Due date</span><input id="mDue" type="date"></label>
+      <label class="f full"><span>Why it matters</span><textarea id="mWhy" placeholder="Your reason for this goal"></textarea></label>
+    </div>
+    <div class="big">
+      <div class="n" id="mNow"></div>
+      <div class="bar"><i id="mBar"></i></div>
+      <div class="meta" id="mPace"></div>
+      <button class="btn" id="mDone" style="margin-top:12px">Mark done</button>
+    </div>
+    <form class="logrow" id="mLog">
+      <input class="amt num" id="mAmt" type="number" inputmode="decimal" step="any" placeholder="+ amount">
+      <input class="note" id="mNote" placeholder="Progress note" maxlength="200">
+      <button class="btn" type="submit">Log</button>
+    </form>
+    <div class="hist" id="mHist"></div>
+    <button class="danger" id="mDel">Delete goal</button>
+  </div>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -227,48 +296,115 @@ function countdown() {
 $('#wordInput').addEventListener('input', e => { state.word = e.target.value; save(); });
 
 /* ---------- goals ---------- */
+const Y0 = new Date(2027, 0, 1), Y1 = new Date(2027, 11, 31, 23, 59);
+const fmt = n => (+n).toLocaleString(undefined, {maximumFractionDigits: 2});
+const amt = (g, n) => /^[$€£]$/.test(g.unit.trim()) ? g.unit.trim() + fmt(n) : `${fmt(n)} ${g.unit}`.trim();
+const today = () => new Date().toISOString().slice(0, 10);
+const prettyDate = d => new Date(d + 'T12:00').toLocaleDateString(undefined, {month: 'short', day: 'numeric'});
+function norm(g) { g.type ||= 'check'; g.logs ||= []; g.unit ??= ''; g.why ??= ''; g.due ??= ''; return g; }
+const cur = g => g.logs.reduce((s, l) => s + (+l.v || 0), 0);
+const isDone = g => g.type === 'number' ? g.target > 0 && cur(g) >= g.target : !!g.done;
+const pct = g => g.type === 'number' ? (g.target > 0 ? Math.max(0, Math.min(1, cur(g) / g.target)) : 0) : (g.done ? 1 : 0);
+function pace(g) {
+  const now = new Date(), end = g.due ? new Date(g.due + 'T23:59') : Y1;
+  if (isDone(g)) return {txt: 'Complete', cls: 'ok'};
+  if (now > end) return {txt: 'Past due', cls: 'bad'};
+  if (g.type !== 'number' || !(g.target > 0)) return g.due ? {txt: 'Due ' + prettyDate(g.due), cls: ''} : null;
+  if (now < Y0) return {txt: 'Starts Jan 1', cls: ''};
+  const expected = g.target * Math.min(1, (now - Y0) / (end - Y0)), c = cur(g);
+  return c >= expected ? {txt: 'On track', cls: 'ok'} : {txt: `Behind by ${amt(g, g.target >= 20 ? Math.ceil(expected - c) : expected - c)}`, cls: 'bad'};
+}
+const allGoals = () => state.cats.flatMap(c => c.goals.map(norm));
+
 function renderGoals() {
-  const all = state.cats.flatMap(c => c.goals), done = all.filter(g => g.done).length;
-  $('#barFill').style.width = all.length ? (done / all.length * 100) + '%' : '0';
-  $('#progText').textContent = all.length ? `${done} of ${all.length} goals done` : 'Add your first goal below';
+  const all = allGoals(), done = all.filter(isDone).length;
+  const avg = all.length ? all.reduce((s, g) => s + pct(g), 0) / all.length : 0;
+  $('#barFill').style.width = (avg * 100) + '%';
+  $('#progText').textContent = all.length ? `${Math.round(avg * 100)}% overall · ${done} of ${all.length} complete` : 'Add your first goal below';
   $('#cats').innerHTML = state.cats.map(c => `
     <div class="cat" data-c="${c.id}">
       <div class="cat-h"><h2 contenteditable="true" spellcheck="false" data-act="rename">${esc(c.name)}</h2>
-        <span><small>${c.goals.filter(g => g.done).length}/${c.goals.length}</small> <button class="x" data-act="delcat" title="Delete category">×</button></span></div>
-      ${c.goals.map(g => `
-        <div class="goal ${g.done ? 'done' : ''}" data-g="${g.id}">
-          <button class="chk" data-act="toggle">${g.done ? '✓' : ''}</button>
-          <div class="t" contenteditable="true" data-act="edit">${esc(g.text)}</div>
-          <button class="x" data-act="delgoal" title="Delete">×</button>
-        </div>`).join('')}
+        <span><small>${c.goals.filter(isDone).length}/${c.goals.length}</small> <button class="x" data-act="delcat" title="Delete category">×</button></span></div>
+      ${c.goals.map(g => { const p = pace(g), num = g.type === 'number'; return `
+        <div class="goal ${isDone(g) ? 'done' : ''}" data-g="${g.id}">
+          <button class="chk" data-act="${num ? 'open' : 'toggle'}">${isDone(g) ? '✓' : ''}</button>
+          <div class="gbody" data-act="open">
+            <div class="t">${esc(g.text)}</div>
+            ${num ? `<div class="mini"><i style="width:${pct(g) * 100}%"></i></div>` : ''}
+            <div class="meta">${num ? `<span>${esc(amt(g, cur(g)))} of ${g.target > 0 ? esc(amt(g, g.target)) : '?'}</span>` : ''}${p ? `<span class="pill ${p.cls}">${esc(p.txt)}</span>` : ''}${g.logs.length && !num ? `<span>${g.logs.length} note${g.logs.length > 1 ? 's' : ''}</span>` : ''}</div>
+          </div>
+        </div>`; }).join('')}
       <form class="add" data-act="add"><input placeholder="Add a goal…" maxlength="200"></form>
     </div>`).join('') + `<button class="newcat" id="newCat">+ New category</button>`;
   $('#newCat').onclick = () => { state.cats.push({id: uid(), name: 'New category', goals: []}); save(); renderGoals(); };
+  // recent activity across all goals
+  const acts = state.cats.flatMap(c => c.goals.flatMap(g => g.logs.map(l => ({...l, g: g.text, unit: g.unit, num: g.type === 'number'}))))
+    .sort((x, y) => (y.d + y.t).localeCompare(x.d + x.t)).slice(0, 8);
+  $('#activity').classList.toggle('hidden', !acts.length);
+  $('#actList').innerHTML = acts.map(a => `<div class="act"><span class="d">${prettyDate(a.d)}</span><span><b>${esc(a.g)}</b>${a.num && a.v ? ` · ${a.v > 0 ? '+' : ''}${esc(amt({unit: a.unit}, a.v))}` : ''}${a.n ? ` · ${esc(a.n)}` : ''}</span></div>`).join('');
 }
 const findCat = el => state.cats.find(c => c.id === el.closest('[data-c]').dataset.c);
 const findGoal = (c, el) => c.goals.find(g => g.id === el.closest('[data-g]').dataset.g);
 $('#cats').addEventListener('click', e => {
   const a = e.target.closest('[data-act]')?.dataset.act; if (!a) return;
   const c = findCat(e.target);
-  if (a === 'toggle') { const g = findGoal(c, e.target); g.done = !g.done; if (g.done) toast('Done. 🎉'); }
-  else if (a === 'delgoal') { c.goals = c.goals.filter(g => g !== findGoal(c, e.target)); }
+  if (a === 'open') return openGoal(c, findGoal(c, e.target));
+  if (a === 'toggle') { const g = findGoal(c, e.target); g.done = !g.done; g.doneAt = g.done ? today() : ''; if (g.done) toast('Done. 🎉'); }
   else if (a === 'delcat') { if (!confirm(`Delete "${c.name}" and its ${c.goals.length} goals?`)) return; state.cats = state.cats.filter(x => x !== c); }
   else return;
   save(); renderGoals();
 });
 $('#cats').addEventListener('submit', e => {
   e.preventDefault(); const inp = e.target.querySelector('input'), v = inp.value.trim(); if (!v) return;
-  findCat(e.target).goals.push({id: uid(), text: v, done: false}); save(); renderGoals();
-  document.querySelector(`[data-c="${e.target.closest('[data-c]').dataset.c}"] .add input`).focus();
+  const id = e.target.closest('[data-c]').dataset.c;
+  findCat(e.target).goals.push(norm({id: uid(), text: v, done: false})); save(); renderGoals();
+  document.querySelector(`[data-c="${id}"] .add input`).focus();
 });
-$('#cats').addEventListener('input', e => {
-  const a = e.target.dataset.act, c = findCat(e.target);
-  if (a === 'rename') c.name = e.target.textContent.trim() || 'Untitled';
-  if (a === 'edit') findGoal(c, e.target).text = e.target.textContent;
-  save();
-});
+$('#cats').addEventListener('input', e => { if (e.target.dataset.act === 'rename') { findCat(e.target).name = e.target.textContent.trim() || 'Untitled'; save(); } });
 $('#cats').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.isContentEditable) { e.preventDefault(); e.target.blur(); } });
-$('#cats').addEventListener('focusout', e => { if (e.target.dataset.act === 'edit' && !e.target.textContent.trim()) { const c = findCat(e.target); c.goals = c.goals.filter(g => g !== findGoal(c, e.target)); save(); renderGoals(); } });
+
+/* goal detail sheet */
+let openC = null, openG = null;
+function openGoal(c, g) { openC = c; openG = norm(g); $('#modal').classList.remove('hidden'); fillSheet(); }
+function closeGoal() { $('#modal').classList.add('hidden'); openC = openG = null; renderGoals(); }
+function fillSheet() {
+  const g = openG, num = g.type === 'number';
+  $('#mName').value = g.text; $('#mTarget').value = g.target ?? ''; $('#mUnit').value = g.unit; $('#mDue').value = g.due; $('#mWhy').value = g.why;
+  document.querySelectorAll('#mType button').forEach(b => b.classList.toggle('on', b.dataset.type === g.type));
+  document.querySelectorAll('.sheet .num').forEach(el => el.classList.toggle('hidden', !num));
+  refreshSheet();
+}
+function refreshSheet() {
+  const g = openG, num = g.type === 'number', p = pace(g);
+  $('#mNow').innerHTML = num ? `${fmt(cur(g))} <small>/ ${g.target > 0 ? fmt(g.target) : '?'} ${esc(g.unit)}</small>`
+    : (g.done ? `Done <small>${g.doneAt ? prettyDate(g.doneAt) : ''}</small>` : 'Not done yet');
+  $('#mBar').style.width = pct(g) * 100 + '%';
+  $('#mPace').innerHTML = (p ? `<span class="pill ${p.cls}">${esc(p.txt)}</span>` : '') + (num && g.target > 0 && !isDone(g) ? `<span>${fmt(g.target - cur(g))} ${esc(g.unit)} to go</span>` : '');
+  $('#mDone').classList.toggle('hidden', num); $('#mDone').textContent = g.done ? 'Mark not done' : 'Mark done';
+  $('#mAmt').required = num;
+  $('#mHist').innerHTML = g.logs.length ? g.logs.slice().reverse().map(l => `<div class="act" data-l="${l.id}"><span class="d">${prettyDate(l.d)}</span>${num ? `<span class="v">${l.v > 0 ? '+' : ''}${fmt(l.v)}</span>` : ''}<span class="nt">${esc(l.n)}</span><button class="x" style="opacity:1" data-del="${l.id}">×</button></div>`).join('')
+    : `<div class="meta">${num ? 'Log progress above each time you move forward.' : 'Add notes as you work on this goal.'}</div>`;
+}
+$('#mClose').onclick = closeGoal;
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeGoal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && openG) closeGoal(); });
+$('#mName').addEventListener('input', e => { openG.text = e.target.value; save(); });
+$('#mTarget').addEventListener('input', e => { openG.target = e.target.value === '' ? null : +e.target.value; save(); refreshSheet(); });
+$('#mUnit').addEventListener('input', e => { openG.unit = e.target.value; save(); refreshSheet(); });
+$('#mDue').addEventListener('input', e => { openG.due = e.target.value; save(); refreshSheet(); });
+$('#mWhy').addEventListener('input', e => { openG.why = e.target.value; save(); });
+$('#mType').addEventListener('click', e => { const t = e.target.dataset.type; if (!t) return; openG.type = t; save(); fillSheet(); });
+$('#mDone').onclick = () => { openG.done = !openG.done; openG.doneAt = openG.done ? today() : ''; if (openG.done) toast('Done. 🎉'); save(); refreshSheet(); };
+$('#mLog').addEventListener('submit', e => {
+  e.preventDefault(); const g = openG, num = g.type === 'number', v = +$('#mAmt').value, n = $('#mNote').value.trim();
+  if (num ? !v : !n) return;
+  const was = isDone(g);
+  g.logs.push({id: uid(), d: today(), t: new Date().toTimeString().slice(0, 8), v: num ? v : 0, n});
+  $('#mAmt').value = ''; $('#mNote').value = ''; save(); refreshSheet();
+  toast(!was && isDone(g) ? 'Goal complete! 🎉' : 'Logged');
+});
+$('#mHist').addEventListener('click', e => { const id = e.target.dataset.del; if (!id) return; openG.logs = openG.logs.filter(l => l.id !== id); save(); refreshSheet(); });
+$('#mDel').onclick = () => { if (!confirm(`Delete "${openG.text}"?`)) return; openC.goals = openC.goals.filter(g => g !== openG); save(); closeGoal(); };
 
 /* ---------- dreamboard ---------- */
 function renderBoard() {
