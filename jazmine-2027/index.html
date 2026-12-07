@@ -260,6 +260,10 @@ const DEFAULT = () => ({
     {id: uid(), name: 'Credit', goals: [
       {id: uid(), text: 'Clear credit card debt', type: 'number', target: null, unit: '₱', pin: true, logs: [], due: '', why: 'Log every payment. Set the target to your total balance today.'},
       {id: uid(), text: 'Get approved for a credit card', type: 'check', done: false, pin: true, logs: [], due: '', why: 'Comes after the debt is cleared.'}]},
+    {id: uid(), name: 'Travel', goals: [
+      {id: uid(), text: 'Dubai', type: 'check', done: false, pin: false, logs: [], due: '', why: ''},
+      {id: uid(), text: 'Australia', type: 'check', done: false, pin: false, logs: [], due: '', why: ''},
+      {id: uid(), text: 'China', type: 'check', done: false, pin: false, logs: [], due: '', why: ''}]},
   ],
   board: []
 });
