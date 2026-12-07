@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { register } from '../actions';
+import { register } from '@/app/actions';
 import { Flash } from '@/components/ui';
 
 export default async function Register({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {

@@ -4,13 +4,18 @@ Paid communities and courses for creators: a member feed, a classroom, and Strip
 
 ## What it does
 
-- **Directory:** browse circles by category, popular/latest, search, featured.
-- **Circles:** an About/join page, a community feed (posts, comments, likes, pinning), a classroom (courses → lessons with YouTube/Vimeo/Loom embeds and progress tracking), and a members list.
-- **Pricing:** free, one-time (lifetime), monthly or yearly, in PHP.
-- **Payments:** Stripe Checkout. Subscriptions renew through Stripe; canceling a membership cancels the subscription.
-- **Creator payouts:** Stripe Connect Express. Once a creator connects, each sale goes to them and Circulo keeps `PLATFORM_FEE_PCT` (10% by default) as an application fee.
-- **Referrals:** members share `?ref=<their id>` and earn the circle's commission %. Commissions are tracked as *owed by the creator*; the creator pays them (GCash, bank) and marks them paid. They are **not** auto-paid.
-- **Creator dashboard:** earnings, referral liabilities, sales list, and course and lesson editing.
+The layout follows the standard community-app pattern: a discovery grid, then inside each community a top bar with a community switcher and tabs: **Community · Classroom · Calendar · Members · Leaderboards · About**.
+
+- **Discover:** a searchable grid of communities with cover cards, category chips, popular/newest sorting, ranking and paging.
+- **Community feed:** a "Write something" composer, post categories (set per community), filter chips, pinned posts, likes, comments and "last comment" times. The sidebar shows the community card (cover, link, stats) and a 30-day leaderboard.
+- **Levels and points:** each like another member gives your post earns you 1 point. Nine levels, shown as a badge on avatars. The Leaderboards tab has your level card, the level distribution, and 7-day, 30-day and all-time boards.
+- **Classroom:** course cards with progress bars; lessons with YouTube/Vimeo/Loom embeds and mark-complete.
+- **Calendar:** a month grid plus upcoming events with join links (times in PHT).
+- **Members:** members and admins, with levels and points.
+- **About and join:** free, one-time, monthly or yearly pricing in PHP through Stripe Checkout. Subscriptions renew through Stripe; canceling a membership cancels the subscription.
+- **Creator payouts:** Stripe Connect Express. Once a creator connects, sales go to them and Circulo keeps `PLATFORM_FEE_PCT` (10% by default).
+- **Referrals:** members share `?ref=<their id>` and earn the community's commission %. Commissions are tracked as *owed by the creator*, who pays them (GCash, bank) and marks them paid. They are **not** auto-paid.
+- **Settings (owner):** details, cover image URL, post categories, pricing, courses and lessons, events, sales and referral payouts.
 
 ## Run it
 

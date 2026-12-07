@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { login } from '../actions';
+import { login } from '@/app/actions';
 import { Flash } from '@/components/ui';
 
 export default async function Login({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {

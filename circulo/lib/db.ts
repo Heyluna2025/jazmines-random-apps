@@ -12,8 +12,22 @@ export function db(): Database.Database {
   conn.pragma('journal_mode = WAL');
   conn.pragma('foreign_keys = ON');
   conn.exec(fs.readFileSync(path.join(process.cwd(), 'lib', 'schema.sql'), 'utf8'));
+  migrate(conn);
   g.__circuloDb = conn;
   return conn;
+}
+
+/** Adds columns introduced after a database was first created. */
+function migrate(conn: Database.Database) {
+  const has = (table: string, col: string) =>
+    (conn.prepare(`PRAGMA table_info(${table})`).all() as { name: string }[]).some((c) => c.name === col);
+  const add = (table: string, col: string, def: string) => {
+    if (!has(table, col)) conn.exec(`ALTER TABLE ${table} ADD COLUMN ${col} ${def}`);
+  };
+  add('communities', 'cover_url', "TEXT NOT NULL DEFAULT ''");
+  add('communities', 'post_categories', "TEXT NOT NULL DEFAULT 'General,Wins,Questions,Introductions'");
+  add('posts', 'category', "TEXT NOT NULL DEFAULT 'General'");
+  add('likes', 'created_at', "TEXT NOT NULL DEFAULT '2000-01-01 00:00:00'");
 }
 
 export type User = {
@@ -40,8 +54,15 @@ export type Community = {
   currency: string;
   referral_pct: number;
   featured: number;
+  cover_url: string;
+  post_categories: string;
   created_at: string;
 };
+
+export function postCategories(c: Pick<Community, 'post_categories'>): string[] {
+  const list = c.post_categories.split(',').map((x) => x.trim()).filter(Boolean);
+  return list.length ? list : ['General'];
+}
 
 export type CommunityCard = Community & { owner_name: string; member_count: number };
 

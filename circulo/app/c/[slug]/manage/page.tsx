@@ -3,7 +3,7 @@ import { loadCommunity } from '@/lib/community';
 import { db } from '@/lib/db';
 import { appUrl, platformFeePct } from '@/lib/stripe';
 import { money, timeAgo } from '@/lib/format';
-import { addCourse, addLesson, deleteCourse, deleteLesson, markReferralPaid, updateCommunity } from '@/app/actions';
+import { addCourse, addEvent, addLesson, deleteCourse, deleteEvent, deleteLesson, markReferralPaid, updateCommunity } from '@/app/actions';
 import { Flash } from '@/components/ui';
 import { CommunityFields } from '@/components/CommunityForm';
 
@@ -32,6 +32,9 @@ export default async function Manage({
        WHERE co.community_id = ? ORDER BY l.position`,
     )
     .all(c.id) as { id: number; course_id: number; title: string; video_url: string }[];
+  const events = db()
+    .prepare('SELECT id, title, starts_at FROM events WHERE community_id = ? ORDER BY starts_at DESC LIMIT 30')
+    .all(c.id) as { id: number; title: string; starts_at: string }[];
   const payments = db()
     .prepare(
       `SELECT p.*, u.name buyer, r.name referrer FROM payments p JOIN users u ON u.id = p.user_id
@@ -61,7 +64,7 @@ export default async function Manage({
     .all(c.id) as { referrer_id: number; name: string; email: string; owed: number; n: number }[];
 
   return (
-    <main className="wrap" style={{ padding: '26px 20px 60px', maxWidth: 900 }}>
+    <main className="wrap" style={{ paddingTop: 24, paddingBottom: 60, maxWidth: 900 }}>
       <Flash sp={sp} />
 
       <div className="grid3">
@@ -130,6 +133,34 @@ export default async function Manage({
             <div className="field"><label>Short description</label><input name="description" /></div>
           </div>
           <button className="btn">Add course</button>
+        </form>
+      </div>
+
+      <h2 id="calendar" style={{ marginTop: 34 }}>Calendar</h2>
+      <div className="card pad">
+        {events.map((e) => (
+          <div key={e.id} className="row between" style={{ padding: '6px 0', borderBottom: '1px solid var(--line)' }}>
+            <span><span className="pill">{e.starts_at}</span> {e.title}</span>
+            <form action={deleteEvent}>
+              <input type="hidden" name="slug" value={slug} />
+              <input type="hidden" name="event_id" value={e.id} />
+              <button className="linkbtn small">Remove</button>
+            </form>
+          </div>
+        ))}
+        <form action={addEvent} style={{ marginTop: events.length ? 16 : 0 }}>
+          <input type="hidden" name="slug" value={slug} />
+          <div className="grid2">
+            <div className="field"><label>Event title</label><input name="title" required placeholder="Weekly live Q&A" /></div>
+            <div className="field"><label>Meeting link</label><input name="link" type="url" placeholder="https://zoom.us/… or Google Meet" /></div>
+          </div>
+          <div className="grid3">
+            <div className="field"><label>Date</label><input name="date" type="date" required /></div>
+            <div className="field"><label>Time (PHT)</label><input name="time" type="time" defaultValue="19:00" required /></div>
+            <div className="field"><label>Length (minutes)</label><input name="duration_min" type="number" defaultValue={60} min={15} max={600} /></div>
+          </div>
+          <div className="field"><label>Description</label><input name="description" /></div>
+          <button className="btn">Add event</button>
         </form>
       </div>
 

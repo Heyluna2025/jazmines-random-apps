@@ -45,6 +45,16 @@ export function CommunityFields({ c }: { c?: Partial<Community> }) {
           <div className="hint">Members earn this % of each sale they refer.</div>
         </div>
       </div>
+      <div className="field">
+        <label htmlFor="cover_url">Cover image URL (optional)</label>
+        <input id="cover_url" name="cover_url" type="url" defaultValue={c?.cover_url} placeholder="https://… (1460×760 works best)" />
+        <div className="hint">Leave empty to use a color cover with your icon.</div>
+      </div>
+      <div className="field">
+        <label htmlFor="post_categories">Post categories</label>
+        <input id="post_categories" name="post_categories" defaultValue={c?.post_categories ?? 'General,Wins,Questions,Introductions'} />
+        <div className="hint">Comma-separated, up to 8. Members pick one when they post.</div>
+      </div>
       <div className="grid2">
         <div className="field">
           <label htmlFor="emoji">Icon (emoji)</label>

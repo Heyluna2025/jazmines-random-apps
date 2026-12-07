@@ -1,11 +1,12 @@
 import Link from 'next/link';
-import type { CommunityCard } from '@/lib/db';
+import type { Community, CommunityCard } from '@/lib/db';
 import { compact, initials, priceLabel } from '@/lib/format';
 
-export function Avatar({ name, color, size }: { name: string; color: string; size?: 'sm' | 'lg' }) {
+export function Avatar({ name, color, size, level }: { name: string; color: string; size?: 'sm' | 'lg'; level?: number }) {
   return (
-    <span className={`avatar ${size ?? ''}`} style={{ background: color }} aria-hidden>
+    <span className={`avatar ${size ?? ''}`} style={{ background: color }} title={name}>
       {initials(name)}
+      {level ? <span className="lvl">{level}</span> : null}
     </span>
   );
 }
@@ -18,32 +19,56 @@ export function Flash({ sp }: { sp: Record<string, string | string[] | undefined
   return null;
 }
 
-
 export function coverStyle(color: string): React.CSSProperties {
   return {
-    background: `radial-gradient(circle at 88% 10%, rgba(255,255,255,.28) 0 14%, transparent 15%), radial-gradient(circle at 72% 130%, rgba(255,255,255,.18) 0 34%, transparent 35%), linear-gradient(120deg, ${color}, ${color}bb)`,
+    background: `radial-gradient(circle at 85% 15%, rgba(255,255,255,.25) 0 16%, transparent 17%), radial-gradient(circle at 10% 120%, rgba(0,0,0,.18) 0 40%, transparent 41%), linear-gradient(135deg, ${color}, ${color}aa)`,
   };
+}
+
+/** The community's cover image, or a branded gradient with its emoji when it has none. */
+export function CoverArt({ c, title }: { c: Pick<Community, 'cover_url' | 'color' | 'emoji' | 'name'>; title?: boolean }) {
+  if (c.cover_url) {
+    return (
+      <div className="cover">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={c.cover_url} alt="" />
+      </div>
+    );
+  }
+  return (
+    <div className="cover" style={coverStyle(c.color)}>
+      <span className="big-emoji">{c.emoji}</span>
+      {title ? <span className="cover-title">{c.name}</span> : null}
+    </div>
+  );
+}
+
+export function CommunityIcon({ c, size }: { c: Pick<Community, 'color' | 'emoji'>; size?: 'sm' }) {
+  return (
+    <span className={`c-icon ${size ?? ''}`} style={{ background: `${c.color}22` }}>
+      {c.emoji}
+    </span>
+  );
 }
 
 export function CommunityCardView({ c, rank }: { c: CommunityCard; rank?: number }) {
   return (
     <Link href={`/c/${c.slug}`} className="card ccard">
-      <div className="cover" style={coverStyle(c.color)}>
-        <div className="emoji">{c.emoji}</div>
-        {rank ? <span className="pill rank">{rank === 1 ? '🥇 #1' : `#${rank}`}</span> : null}
-        {!rank && c.featured ? <span className="pill rank">⭐ Featured</span> : null}
+      <div style={{ position: 'relative' }}>
+        <CoverArt c={c} title />
+        {rank ? <span className="rank">#{rank}</span> : null}
       </div>
       <div className="body">
-        <h3>{c.name}</h3>
-        <div className="by">by {c.owner_name}</div>
+        <div className="title">
+          <CommunityIcon c={c} />
+          <span className="ellipsis">{c.name}</span>
+        </div>
         <p className="desc">{c.tagline || c.description}</p>
-      </div>
-      <div className="foot">
-        <span className="row">
-          <span className="pill">{c.category}</span>
-          <span className="muted">{compact(c.member_count)} members</span>
-        </span>
-        <span className={`price ${c.price_cents ? '' : 'free'}`}>{priceLabel(c)}</span>
+        <div className="meta">
+          <span>👤 {compact(c.member_count)}</span>
+          <span className="muted">{c.category}</span>
+          <b>{priceLabel(c)}</b>
+        </div>
       </div>
     </Link>
   );

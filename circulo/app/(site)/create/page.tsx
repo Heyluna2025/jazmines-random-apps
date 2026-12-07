@@ -1,5 +1,5 @@
 import { requireUser } from '@/lib/auth';
-import { createCommunity } from '../actions';
+import { createCommunity } from '@/app/actions';
 import { Flash } from '@/components/ui';
 import { CommunityFields } from '@/components/CommunityForm';
 

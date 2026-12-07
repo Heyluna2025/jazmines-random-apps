@@ -57,6 +57,15 @@ const circles = [
   { owner: creators.carla, slug: 'teach-online-academy', name: 'Teach Online Academy', emoji: '🎓', color: '#D99A1E', category: 'Education', price: 99900, billing: 'one_time', ref: 15, featured: 0, members: 12,
     tagline: 'Turn your expertise into a course people finish.',
     description: 'Curriculum design, recording on a budget and keeping students engaged.' },
+  { owner: creators.jon, slug: 'ecom-starters-ph', name: 'Ecom Starters PH', emoji: '🛒', color: '#2F6FD6', category: 'Business', price: 149900, billing: 'one_time', ref: 15, featured: 0, members: 29,
+    tagline: 'Launch your first online store and get your first 100 orders.',
+    description: 'Product research, suppliers, shop setup and ads that actually convert — built for the PH market.' },
+  { owner: creators.ben, slug: 'code-your-first-app', name: 'Code Your First App', emoji: '👩‍💻', color: '#1B1A22', category: 'Tech', price: 0, billing: 'one_time', ref: 0, featured: 0, members: 33,
+    tagline: 'Zero to a working web app, one small project at a time.',
+    description: 'Beginner-friendly coding circle. HTML, CSS, JavaScript, then your own app with AI tools.' },
+  { owner: creators.carla, slug: 'brand-photography', name: 'Brand Photography Club', emoji: '📸', color: '#B5651D', category: 'Design', price: 79900, billing: 'year', ref: 10, featured: 0, members: 14,
+    tagline: 'Shoot product and brand photos with just your phone.',
+    description: 'Lighting, styling and editing for small businesses and creators.' },
 ];
 
 const addCircle = db.prepare(`INSERT INTO communities (slug, owner_id, name, tagline, description, category, emoji, color, price_cents, billing, referral_pct, featured, created_at)
@@ -66,16 +75,21 @@ const addPayment = db.prepare(`INSERT INTO payments (community_id, user_id, amou
   VALUES (?, ?, ?, 0, ?, ?, ?, 'demo', datetime('now', ?))`);
 const addCourse = db.prepare('INSERT INTO courses (community_id, title, description, position) VALUES (?, ?, ?, ?)');
 const addLesson = db.prepare('INSERT INTO lessons (course_id, title, body, video_url, position) VALUES (?, ?, ?, ?, ?)');
-const addPost = db.prepare(`INSERT INTO posts (community_id, user_id, title, body, pinned, created_at) VALUES (?, ?, ?, ?, ?, datetime('now', ?))`);
+const addPost = db.prepare(`INSERT INTO posts (community_id, user_id, title, body, pinned, category, created_at) VALUES (?, ?, ?, ?, ?, ?, datetime('now', ?))`);
 const addComment = db.prepare(`INSERT INTO comments (post_id, user_id, body, created_at) VALUES (?, ?, ?, datetime('now', ?))`);
-const addLike = db.prepare('INSERT OR IGNORE INTO likes (post_id, user_id) VALUES (?, ?)');
+const addLike = db.prepare(`INSERT OR IGNORE INTO likes (post_id, user_id, created_at) VALUES (?, ?, datetime('now', ?))`);
+const addEvent = db.prepare('INSERT INTO events (community_id, title, description, starts_at, duration_min, link) VALUES (?, ?, ?, ?, ?, ?)');
 
 const posts = [
-  ['First win this week! 🎉', 'Landed my first paid client using the workflow from module 2. ₱6,000 for three short videos. Thank you everyone!'],
-  ['What tools are you using for captions?', 'Trying to speed up my edits. What do you all use?'],
-  ['Portfolio check please', 'Here is my updated portfolio — be brutal, I can take it.'],
-  ['Accountability thread — week 3', 'Post your goal for this week and check back Friday.'],
+  ['First win this week! 🎉', 'Landed my first paid client using the workflow from module 2. ₱6,000 for three short videos. Thank you everyone!', 'Wins'],
+  ['What tools are you using for captions?', 'Trying to speed up my edits. What do you all use?', 'Questions'],
+  ['Portfolio check please', 'Here is my updated portfolio — be brutal, I can take it.', 'General'],
+  ['Accountability thread — week 3', 'Post your goal for this week and check back Friday.', 'General'],
+  ['Hi from Cebu 👋', 'New here! I run a small online shop and want to learn how to make my own content.', 'Introductions'],
+  ['Got my first 10 sales', 'Small but it counts. The pricing lesson changed how I set up my offer.', 'Wins'],
+  ['How do you handle clients who ghost?', 'Sent the draft a week ago and no reply. Follow up or move on?', 'Questions'],
 ];
+const rand = (n) => Math.floor(Math.random() * n);
 
 db.transaction(() => {
   circles.forEach((c, ci) => {
@@ -97,13 +111,19 @@ db.transaction(() => {
       });
     });
 
-    addPost.run(id, c.owner, `Welcome to ${c.name}! 👋`, 'Start with the Classroom → "Start here". Then introduce yourself below: who are you and what are you working on?', 1, `-${(ci + 1) * 9} days`);
-    posts.forEach(([t, b], k) => {
-      const author = joined[(k * 3) % joined.length];
-      const pid = Number(addPost.run(id, author, t, b, 0, `-${k * 2 + 1} days`).lastInsertRowid);
-      joined.slice(0, 3 + k * 2).forEach((u) => addLike.run(pid, u));
+    addPost.run(id, c.owner, `Welcome to ${c.name}! 👋`, 'Start with the Classroom → "Start here". Then introduce yourself below: who are you and what are you working on?', 1, 'General', `-${(ci + 1) * 9} days`);
+    posts.forEach(([t, b, cat], k) => {
+      const author = joined[(k * 3 + ci) % joined.length];
+      const pid = Number(addPost.run(id, author, t, b, 0, cat, `-${k * 2 + 1} days`).lastInsertRowid);
+      joined.slice(0, 2 + ((k * 5 + ci * 3) % joined.length)).forEach((u) => addLike.run(pid, u, `-${rand(45)} days`));
       addComment.run(pid, c.owner, 'Love this — keep going! 🙌', `-${k * 2} days`);
       if (joined[k + 1]) addComment.run(pid, joined[k + 1], 'Same here, thanks for sharing.', `-${k * 2} days`);
+    });
+    // a few events this month and next (Manila time)
+    const now = new Date(Date.now() + 8 * 3600e3);
+    [[3, 'Weekly live Q&A', '19:00'], [10, 'Hot seat: member reviews', '20:00'], [17, 'Weekly live Q&A', '19:00'], [31, 'Monthly kickoff', '10:00']].forEach(([d, t, time]) => {
+      const day = new Date(now.getTime() + (d - (ci % 3)) * 86400e3).toISOString().slice(0, 10);
+      addEvent.run(id, t, 'Bring your questions.', `${day} ${time}`, 60, 'https://meet.google.com/');
     });
   });
 })();

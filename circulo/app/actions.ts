@@ -3,7 +3,7 @@
 import bcrypt from 'bcryptjs';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
-import { db, getCommunity, membershipOf, uniqueSlug, CATEGORIES, type Community } from '@/lib/db';
+import { db, getCommunity, membershipOf, postCategories, uniqueSlug, CATEGORIES, type Community } from '@/lib/db';
 import { currentUser, endSession, requireUser, startSession } from '@/lib/auth';
 import { stripe, appUrl, platformFeePct } from '@/lib/stripe';
 import { feeFor, grantMembership, validReferrer } from '@/lib/payments';
@@ -162,6 +162,14 @@ function readCommunityForm(fd: FormData) {
     price_cents: Number.isFinite(priceRaw) && priceRaw > 0 ? Math.round(priceRaw * 100) : 0,
     billing,
     referral_pct: Math.min(50, Math.max(0, Math.round(Number(str(fd, 'referral_pct', 3) || 0)) || 0)),
+    cover_url: /^https:\/\/\S+$/.test(str(fd, 'cover_url', 500)) ? str(fd, 'cover_url', 500) : '',
+    post_categories:
+      str(fd, 'post_categories', 300)
+        .split(',')
+        .map((x) => x.trim().slice(0, 30))
+        .filter(Boolean)
+        .slice(0, 8)
+        .join(',') || 'General',
   };
 }
 
@@ -174,10 +182,10 @@ export async function createCommunity(fd: FormData) {
   const id = db().transaction(() => {
     const { lastInsertRowid } = db()
       .prepare(
-        `INSERT INTO communities (slug, owner_id, name, tagline, description, category, emoji, color, price_cents, billing, referral_pct)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        `INSERT INTO communities (slug, owner_id, name, tagline, description, category, emoji, color, price_cents, billing, referral_pct, cover_url, post_categories)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       )
-      .run(slug, user.id, f.name, f.tagline, f.description, f.category, f.emoji, f.color, f.price_cents, f.billing, f.referral_pct);
+      .run(slug, user.id, f.name, f.tagline, f.description, f.category, f.emoji, f.color, f.price_cents, f.billing, f.referral_pct, f.cover_url, f.post_categories);
     db()
       .prepare(`INSERT INTO memberships (community_id, user_id, role) VALUES (?, ?, 'owner')`)
       .run(lastInsertRowid, user.id);
@@ -205,9 +213,9 @@ export async function updateCommunity(fd: FormData) {
   if (f.price_cents > 0 && f.price_cents < 5000) back(`/c/${slug}/manage`, 'Paid communities must cost at least ₱50.');
   db()
     .prepare(
-      `UPDATE communities SET name=?, tagline=?, description=?, category=?, emoji=?, color=?, price_cents=?, billing=?, referral_pct=? WHERE id=?`,
+      `UPDATE communities SET name=?, tagline=?, description=?, category=?, emoji=?, color=?, price_cents=?, billing=?, referral_pct=?, cover_url=?, post_categories=? WHERE id=?`,
     )
-    .run(f.name, f.tagline, f.description, f.category, f.emoji, f.color, f.price_cents, f.billing, f.referral_pct, c.id);
+    .run(f.name, f.tagline, f.description, f.category, f.emoji, f.color, f.price_cents, f.billing, f.referral_pct, f.cover_url, f.post_categories, c.id);
   revalidatePath(`/c/${slug}`, 'layout');
   redirect(`/c/${slug}/manage?saved=1`);
 }
@@ -256,6 +264,29 @@ export async function deleteLesson(fd: FormData) {
   redirect(`/c/${slug}/manage#classroom`);
 }
 
+export async function addEvent(fd: FormData) {
+  const slug = str(fd, 'slug', 100);
+  const c = await ownerOf(slug);
+  const title = str(fd, 'title', 160);
+  const date = str(fd, 'date', 10);
+  const time = str(fd, 'time', 5) || '19:00';
+  if (!title || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^\d{2}:\d{2}$/.test(time)) {
+    back(`/c/${slug}/manage#calendar`, 'Event needs a title, date and time.');
+  }
+  const link = str(fd, 'link', 500);
+  db()
+    .prepare('INSERT INTO events (community_id, title, description, starts_at, duration_min, link) VALUES (?, ?, ?, ?, ?, ?)')
+    .run(c.id, title, str(fd, 'description', 2000), `${date} ${time}`, Math.min(600, Math.max(15, Number(str(fd, 'duration_min', 4)) || 60)), /^https?:\/\//.test(link) ? link : '');
+  redirect(`/c/${slug}/manage#calendar`);
+}
+
+export async function deleteEvent(fd: FormData) {
+  const slug = str(fd, 'slug', 100);
+  const c = await ownerOf(slug);
+  db().prepare('DELETE FROM events WHERE id = ? AND community_id = ?').run(Number(fd.get('event_id')), c.id);
+  redirect(`/c/${slug}/manage#calendar`);
+}
+
 export async function markReferralPaid(fd: FormData) {
   const slug = str(fd, 'slug', 100);
   const c = await ownerOf(slug);
@@ -281,9 +312,11 @@ export async function createPost(fd: FormData) {
   const { user, c } = await memberOf(slug);
   const title = str(fd, 'title', 200);
   if (!title) back(`/c/${slug}/feed`, 'Your post needs a title.');
+  const cats = postCategories(c);
+  const category = cats.includes(str(fd, 'category')) ? str(fd, 'category') : cats[0];
   db()
-    .prepare('INSERT INTO posts (community_id, user_id, title, body) VALUES (?, ?, ?, ?)')
-    .run(c.id, user.id, title, str(fd, 'body', 10000));
+    .prepare('INSERT INTO posts (community_id, user_id, title, body, category) VALUES (?, ?, ?, ?, ?)')
+    .run(c.id, user.id, title, str(fd, 'body', 10000), category);
   redirect(`/c/${slug}/feed`);
 }
 
@@ -303,7 +336,7 @@ export async function toggleLike(fd: FormData) {
   const postId = Number(fd.get('post_id'));
   if (!db().prepare('SELECT 1 FROM posts WHERE id = ? AND community_id = ?').get(postId, c.id)) return;
   const del = db().prepare('DELETE FROM likes WHERE post_id = ? AND user_id = ?').run(postId, user.id);
-  if (!del.changes) db().prepare('INSERT INTO likes (post_id, user_id) VALUES (?, ?)').run(postId, user.id);
+  if (!del.changes) db().prepare(`INSERT INTO likes (post_id, user_id, created_at) VALUES (?, ?, datetime('now'))`).run(postId, user.id);
   revalidatePath(`/c/${slug}/feed`);
   revalidatePath(`/c/${slug}/feed/${postId}`);
 }
@@ -336,7 +369,7 @@ export async function completeLesson(fd: FormData) {
   if (!row) return;
   const done = db().prepare('DELETE FROM lesson_progress WHERE user_id = ? AND lesson_id = ?').run(user.id, lessonId);
   if (!done.changes) db().prepare('INSERT INTO lesson_progress (user_id, lesson_id) VALUES (?, ?)').run(user.id, lessonId);
-  revalidatePath(`/c/${slug}/classroom/${row.course_id}`);
+  redirect(`/c/${slug}/classroom/${row.course_id}?lesson=${lessonId}`);
 }
 
 /* ---------------- demo checkout (no Stripe key) ---------------- */

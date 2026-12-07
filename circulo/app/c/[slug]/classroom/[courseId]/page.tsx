@@ -36,7 +36,7 @@ export default async function CoursePage({
   const embed = current ? embedUrl(current.video_url) : null;
 
   return (
-    <main className="wrap" style={{ padding: '26px 20px 60px' }}>
+    <main className="wrap" style={{ paddingTop: 24, paddingBottom: 60 }}>
       <Link href={`/c/${slug}/classroom`} className="muted small">← All courses</Link>
       <h2 style={{ margin: '10px 0 16px' }}>{course.title}</h2>
       <div className="lesson-layout">

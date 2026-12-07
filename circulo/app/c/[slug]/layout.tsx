@@ -1,7 +1,5 @@
-import Link from 'next/link';
 import { loadCommunity } from '@/lib/community';
-import { coverStyle } from '@/components/ui';
-import { compact, priceLabel } from '@/lib/format';
+import { TopBar } from '@/components/TopBar';
 import { Tabs } from './tabs';
 
 export default async function CommunityLayout({
@@ -15,24 +13,12 @@ export default async function CommunityLayout({
   const { c, m, isOwner } = await loadCommunity(slug);
   return (
     <>
-      <header className="c-head">
-        <div className="c-banner" style={coverStyle(c.color)} />
+      <TopBar current={c} />
+      <div className="c-nav">
         <div className="wrap">
-          <div className="c-title">
-            <div className="emoji">{c.emoji}</div>
-            <div className="grow" style={{ paddingBottom: 4 }}>
-              <h1 style={{ fontSize: '1.9rem', margin: 0 }}>{c.name}</h1>
-              <div className="muted small">
-                by {c.owner_name} · {compact(c.member_count)} members · {priceLabel(c)} · {c.category}
-              </div>
-            </div>
-            {m ? null : (
-              <Link href={`/c/${slug}`} className="btn accent">Join</Link>
-            )}
-          </div>
           <Tabs slug={slug} member={!!m} owner={isOwner} />
         </div>
-      </header>
+      </div>
       {children}
     </>
   );

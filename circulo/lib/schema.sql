@@ -32,6 +32,8 @@ CREATE TABLE IF NOT EXISTS communities (
   currency TEXT NOT NULL DEFAULT 'php',
   referral_pct INTEGER NOT NULL DEFAULT 0,
   featured INTEGER NOT NULL DEFAULT 0,
+  cover_url TEXT NOT NULL DEFAULT '',
+  post_categories TEXT NOT NULL DEFAULT 'General,Wins,Questions,Introductions',
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
@@ -78,6 +80,7 @@ CREATE TABLE IF NOT EXISTS posts (
   title TEXT NOT NULL,
   body TEXT NOT NULL DEFAULT '',
   pinned INTEGER NOT NULL DEFAULT 0,
+  category TEXT NOT NULL DEFAULT 'General',
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
@@ -92,6 +95,7 @@ CREATE TABLE IF NOT EXISTS comments (
 CREATE TABLE IF NOT EXISTS likes (
   post_id INTEGER NOT NULL REFERENCES posts(id) ON DELETE CASCADE,
   user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
   PRIMARY KEY (post_id, user_id)
 );
 
@@ -107,6 +111,16 @@ CREATE TABLE IF NOT EXISTS payments (
   stripe_ref TEXT UNIQUE, -- checkout session id or invoice id
   kind TEXT NOT NULL DEFAULT 'stripe', -- stripe | demo
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS events (
+  id INTEGER PRIMARY KEY,
+  community_id INTEGER NOT NULL REFERENCES communities(id) ON DELETE CASCADE,
+  title TEXT NOT NULL,
+  description TEXT NOT NULL DEFAULT '',
+  starts_at TEXT NOT NULL, -- 'YYYY-MM-DD HH:MM' Manila time
+  duration_min INTEGER NOT NULL DEFAULT 60,
+  link TEXT NOT NULL DEFAULT ''
 );
 
 CREATE INDEX IF NOT EXISTS idx_memberships_user ON memberships(user_id);

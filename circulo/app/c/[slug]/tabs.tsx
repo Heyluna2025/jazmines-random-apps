@@ -10,11 +10,13 @@ export function Tabs({ slug, member, owner }: { slug: string; member: boolean; o
       ? [
           { href: `${base}/feed`, label: 'Community' },
           { href: `${base}/classroom`, label: 'Classroom' },
+          { href: `${base}/calendar`, label: 'Calendar' },
           { href: `${base}/members`, label: 'Members' },
+          { href: `${base}/leaderboards`, label: 'Leaderboards' },
         ]
       : []),
     { href: base, label: 'About' },
-    ...(owner ? [{ href: `${base}/manage`, label: '⚙ Manage' }] : []),
+    ...(owner ? [{ href: `${base}/manage`, label: 'Settings' }] : []),
   ];
   return (
     <nav className="tabs">
