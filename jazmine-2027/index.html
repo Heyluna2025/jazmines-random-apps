@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f2ec;--ink:#2a2420;--soft:#7a6e66;--line:#e6dcd2;--card:#fffdfa;--accent:#c2603f;--accent2:#e9c9b4;--ok:#5d7a5a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.5}
+h1,h2,.serif{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,textarea,select{font:inherit;color:inherit}
+.hidden{display:none!important}
+/* lock */
+#lock{min-height:100vh;display:grid;place-items:center;padding:24px}
+.lockbox{text-align:center;max-width:340px;width:100%}
+.lockbox .yr{font-family:Fraunces,serif;font-size:88px;line-height:1;color:var(--accent);font-weight:600}
+.lockbox p{color:var(--soft);margin:10px 0 28px}
+.lockbox input{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-align:center;font-size:18px;letter-spacing:.15em;outline:none}
+.lockbox input:focus{border-color:var(--accent)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;background:var(--ink);color:#fff;font-weight:500;font-size:14px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+.lockbox .btn{margin-top:14px;width:100%;justify-content:center;padding:14px}
+.err{color:var(--accent);font-size:14px;min-height:20px;margin-top:10px}
+/* app */
+header{max-width:1100px;margin:0 auto;padding:40px 24px 8px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+header h1{font-size:44px;line-height:1.05}
+header h1 em{color:var(--accent);font-style:italic;font-weight:400}
+header .sub{color:var(--soft);margin-top:6px}
+.tabs{display:flex;gap:4px;background:#ece3da;padding:4px;border-radius:999px}
+.tabs button{padding:8px 18px;border-radius:999px;font-weight:500;font-size:14px;color:var(--soft)}
+.tabs button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+main{max-width:1100px;margin:0 auto;padding:24px}
+.word{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.word label{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--soft)}
+.word input{flex:1;min-width:160px;border:0;background:none;font-family:Fraunces,serif;font-size:26px;outline:none}
+/* goals */
+.progress{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.bar{flex:1;height:8px;background:#ece3da;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .4s}
+.progress span{font-size:14px;color:var(--soft);white-space:nowrap}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.cat-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cat-h h2{font-size:20px;outline:none}
+.cat-h small{color:var(--soft);font-size:13px}
+.goal{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}
+.goal:first-of-type{border-top:0}
+.chk{width:20px;height:20px;border-radius:6px;border:1.5px solid #c9bbb0;flex:none;margin-top:2px;display:grid;place-items:center;color:#fff;font-size:13px}
+.goal.done .chk{background:var(--ok);border-color:var(--ok)}
+.goal .t{flex:1;outline:none;word-break:break-word}
+.goal.done .t{color:var(--soft);text-decoration:line-through}
+.x{color:#bfb1a6;font-size:18px;line-height:1;padding:0 4px;opacity:0;transition:opacity .15s}
+.goal:hover .x,.cat-h:hover .x,.tile:hover .x{opacity:1}
+@media (hover:none){.x{opacity:1}}
+.add{display:flex;gap:8px;margin-top:10px}
+.add input{flex:1;border:1px dashed var(--line);border-radius:10px;padding:8px 10px;background:transparent;outline:none;font-size:14px}
+.add input:focus{border-style:solid;border-color:var(--accent2)}
+.newcat{border:2px dashed var(--line);border-radius:16px;display:grid;place-items:center;min-height:120px;color:var(--soft);font-weight:500}
+.newcat:hover{border-color:var(--accent2);color:var(--accent)}
+/* board */
+.board-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.board{columns:4 220px;column-gap:14px}
+.tile{break-inside:avoid;margin-bottom:14px;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);position:relative}
+.tile img{display:block;width:100%}
+.tile .cap{padding:10px 12px;font-size:14px;outline:none;min-height:1em}
+.tile .cap:empty:before{content:'Add a caption…';color:#c4b6ab}
+.tile.quote{background:var(--ink);color:#f7f2ec;padding:28px 22px;border:0}
+.tile.quote .q{font-family:Fraunces,serif;font-style:italic;font-size:22px;line-height:1.3;outline:none}
+.tile .x{position:absolute;top:6px;right:6px;background:rgba(255,255,255,.9);border-radius:99px;width:26px;height:26px;color:var(--ink)}
+.tile.quote .x{background:rgba(255,255,255,.15);color:#fff}
+.empty{text-align:center;color:var(--soft);padding:60px 20px;border:2px dashed var(--line);border-radius:16px}
+footer{max-width:1100px;margin:30px auto;padding:0 24px 40px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;color:var(--soft);font-size:13px}
+footer .sp{flex:1}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:600px){header h1{font-size:34px}.lockbox .yr{font-size:68px}}
+</style>
+</head>
+<body>
+
+<section id="lock">
+  <form class="lockbox" id="lockForm" autocomplete="off">
+    <div class="yr">2027</div>
+    <p>Goals &amp; dreamboard</p>
+    <input id="pw" type="password" inputmode="numeric" placeholder="Password" autofocus>
+    <button class="btn" id="unlockBtn" type="submit">Open</button>
+    <div class="err" id="err"></div>
+  </form>
+</section>
+
+<div id="app" class="hidden">
+  <header>
+    <div>
+      <h1>My <em>2027</em></h1>
+      <div class="sub" id="countdown"></div>
+    </div>
+    <nav class="tabs">
+      <button data-tab="goals" class="on">Goals</button>
+      <button data-tab="board">Dreamboard</button>
+    </nav>
+  </header>
+  <main>
+    <div class="word"><label>Word of the year</label><input id="wordInput" placeholder="Type one word…" maxlength="40"></div>
+
+    <section id="goals">
+      <div class="progress"><div class="bar"><i id="barFill"></i></div><span id="progText"></span></div>
+      <div class="cats" id="cats"></div>
+    </section>
+
+    <section id="board" class="hidden">
+      <div class="board-tools">
+        <label class="btn">+ Add photos<input type="file" id="fileIn" accept="image/*" multiple hidden></label>
+        <button class="btn ghost" id="addQuote">+ Add a quote</button>
+        <button class="btn ghost" id="addUrl">+ Image from link</button>
+      </div>
+      <div class="board" id="boardGrid"></div>
+      <div class="empty hidden" id="boardEmpty">Your dreamboard is empty. Add photos of the life you're building.</div>
+    </section>
+  </main>
+  <footer>
+    <span id="saveState">Saved on this device, encrypted.</span>
+    <span class="sp"></span>
+    <button class="btn ghost" id="exportBtn">Download backup</button>
+    <label class="btn ghost">Restore backup<input type="file" id="importIn" accept=".json" hidden></label>
+    <button class="btn ghost" id="lockBtn">Lock</button>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+// Password is never stored here. Only a PBKDF2 verifier: anyone reading this
+// file cannot read the password, and saved data is AES-GCM encrypted with it.
+const SALT = '8b50634d153878bf9a49fd1cc36f3485';
+const VERIFIER = 'ce289dc3a49e94108131f3c745ba1967cdf1802e7ea99b07d324845db9efd2b8';
+const ITER = 600000, STORE = 'jdl2027.v1';
+
+const $ = s => document.querySelector(s);
+const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+const unhex = h => new Uint8Array(h.match(/../g).map(x => parseInt(x, 16)));
+const b64 = u => btoa(String.fromCharCode(...u));
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const uid = () => Math.random().toString(36).slice(2, 10);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+let key = null, state = null, saveTimer = null;
+
+const DEFAULT = () => ({
+  word: '',
+  cats: [
+    {id: uid(), name: 'Health', goals: []},
+    {id: uid(), name: 'Money', goals: []},
+    {id: uid(), name: 'Career & business', goals: []},
+    {id: uid(), name: 'Love & family', goals: []},
+    {id: uid(), name: 'Travel & fun', goals: []},
+    {id: uid(), name: 'Growth', goals: []},
+  ],
+  board: []
+});
+
+async function derive(pw) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']);
+  const bits = new Uint8Array(await crypto.subtle.deriveBits(
+    {name: 'PBKDF2', salt: unhex(SALT), iterations: ITER, hash: 'SHA-256'}, base, 512));
+  const ver = hex(bits.slice(0, 32));
+  if (ver !== VERIFIER) return null;
+  return crypto.subtle.importKey('raw', bits.slice(32), 'AES-GCM', false, ['encrypt', 'decrypt']);
+}
+async function enc(obj) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({name: 'AES-GCM', iv}, key, new TextEncoder().encode(JSON.stringify(obj))));
+  // chunked b64 for big payloads
+  let s = ''; for (let i = 0; i < ct.length; i += 0x8000) s += String.fromCharCode(...ct.subarray(i, i + 0x8000));
+  return JSON.stringify({v: 1, iv: b64(iv), ct: btoa(s)});
+}
+async function dec(str) {
+  const {iv, ct} = JSON.parse(str);
+  const pt = await crypto.subtle.decrypt({name: 'AES-GCM', iv: unb64(iv)}, key, unb64(ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+
+function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2200); }
+
+function save() {
+  $('#saveState').textContent = 'Saving…';
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async () => {
+    try { localStorage.setItem(STORE, await enc(state)); $('#saveState').textContent = 'Saved on this device, encrypted.'; }
+    catch (e) { $('#saveState').textContent = 'Not saved: storage is full. Remove some photos or download a backup.'; toast('Storage full'); }
+  }, 400);
+}
+
+/* ---------- lock ---------- */
+$('#lockForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = $('#unlockBtn'); btn.disabled = true; btn.textContent = 'Opening…'; $('#err').textContent = '';
+  const k = await derive($('#pw').value.trim());
+  btn.disabled = false; btn.textContent = 'Open';
+  if (!k) { $('#err').textContent = 'Wrong password.'; $('#pw').select(); return; }
+  key = k;
+  const raw = localStorage.getItem(STORE);
+  try { state = raw ? await dec(raw) : DEFAULT(); } catch { state = DEFAULT(); }
+  $('#pw').value = '';
+  $('#lock').classList.add('hidden'); $('#app').classList.remove('hidden');
+  renderAll();
+});
+$('#lockBtn').onclick = () => { key = null; state = null; $('#app').classList.add('hidden'); $('#lock').classList.remove('hidden'); $('#pw').focus(); };
+
+/* ---------- tabs / header ---------- */
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+  $('#goals').classList.toggle('hidden', b.dataset.tab !== 'goals');
+  $('#board').classList.toggle('hidden', b.dataset.tab !== 'board');
+});
+function countdown() {
+  const now = new Date(), start = new Date(2027, 0, 1), end = new Date(2028, 0, 1), day = 864e5;
+  $('#countdown').textContent = now < start
+    ? `${Math.ceil((start - now) / day)} days until 2027 begins`
+    : now < end ? `${Math.ceil((end - now) / day)} days left in 2027` : '2027 is complete.';
+}
+$('#wordInput').addEventListener('input', e => { state.word = e.target.value; save(); });
+
+/* ---------- goals ---------- */
+function renderGoals() {
+  const all = state.cats.flatMap(c => c.goals), done = all.filter(g => g.done).length;
+  $('#barFill').style.width = all.length ? (done / all.length * 100) + '%' : '0';
+  $('#progText').textContent = all.length ? `${done} of ${all.length} goals done` : 'Add your first goal below';
+  $('#cats').innerHTML = state.cats.map(c => `
+    <div class="cat" data-c="${c.id}">
+      <div class="cat-h"><h2 contenteditable="true" spellcheck="false" data-act="rename">${esc(c.name)}</h2>
+        <span><small>${c.goals.filter(g => g.done).length}/${c.goals.length}</small> <button class="x" data-act="delcat" title="Delete category">×</button></span></div>
+      ${c.goals.map(g => `
+        <div class="goal ${g.done ? 'done' : ''}" data-g="${g.id}">
+          <button class="chk" data-act="toggle">${g.done ? '✓' : ''}</button>
+          <div class="t" contenteditable="true" data-act="edit">${esc(g.text)}</div>
+          <button class="x" data-act="delgoal" title="Delete">×</button>
+        </div>`).join('')}
+      <form class="add" data-act="add"><input placeholder="Add a goal…" maxlength="200"></form>
+    </div>`).join('') + `<button class="newcat" id="newCat">+ New category</button>`;
+  $('#newCat').onclick = () => { state.cats.push({id: uid(), name: 'New category', goals: []}); save(); renderGoals(); };
+}
+const findCat = el => state.cats.find(c => c.id === el.closest('[data-c]').dataset.c);
+const findGoal = (c, el) => c.goals.find(g => g.id === el.closest('[data-g]').dataset.g);
+$('#cats').addEventListener('click', e => {
+  const a = e.target.closest('[data-act]')?.dataset.act; if (!a) return;
+  const c = findCat(e.target);
+  if (a === 'toggle') { const g = findGoal(c, e.target); g.done = !g.done; if (g.done) toast('Done. 🎉'); }
+  else if (a === 'delgoal') { c.goals = c.goals.filter(g => g !== findGoal(c, e.target)); }
+  else if (a === 'delcat') { if (!confirm(`Delete "${c.name}" and its ${c.goals.length} goals?`)) return; state.cats = state.cats.filter(x => x !== c); }
+  else return;
+  save(); renderGoals();
+});
+$('#cats').addEventListener('submit', e => {
+  e.preventDefault(); const inp = e.target.querySelector('input'), v = inp.value.trim(); if (!v) return;
+  findCat(e.target).goals.push({id: uid(), text: v, done: false}); save(); renderGoals();
+  document.querySelector(`[data-c="${e.target.closest('[data-c]').dataset.c}"] .add input`).focus();
+});
+$('#cats').addEventListener('input', e => {
+  const a = e.target.dataset.act, c = findCat(e.target);
+  if (a === 'rename') c.name = e.target.textContent.trim() || 'Untitled';
+  if (a === 'edit') findGoal(c, e.target).text = e.target.textContent;
+  save();
+});
+$('#cats').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.isContentEditable) { e.preventDefault(); e.target.blur(); } });
+$('#cats').addEventListener('focusout', e => { if (e.target.dataset.act === 'edit' && !e.target.textContent.trim()) { const c = findCat(e.target); c.goals = c.goals.filter(g => g !== findGoal(c, e.target)); save(); renderGoals(); } });
+
+/* ---------- dreamboard ---------- */
+function renderBoard() {
+  $('#boardEmpty').classList.toggle('hidden', state.board.length > 0);
+  $('#boardGrid').innerHTML = state.board.map(t => t.type === 'quote'
+    ? `<div class="tile quote" data-t="${t.id}"><div class="q" contenteditable="true">${esc(t.text)}</div><button class="x" data-act="del">×</button></div>`
+    : `<div class="tile" data-t="${t.id}"><img src="${esc(t.src)}" alt="" loading="lazy"><div class="cap" contenteditable="true">${esc(t.cap)}</div><button class="x" data-act="del">×</button></div>`
+  ).join('');
+}
+const findTile = el => state.board.find(t => t.id === el.closest('[data-t]').dataset.t);
+$('#boardGrid').addEventListener('click', e => { if (e.target.dataset.act === 'del') { const t = findTile(e.target); state.board = state.board.filter(x => x !== t); save(); renderBoard(); } });
+$('#boardGrid').addEventListener('input', e => { const t = findTile(e.target); if (t.type === 'quote') t.text = e.target.textContent; else t.cap = e.target.textContent; save(); });
+
+function shrink(file) {
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const M = 1000, s = Math.min(1, M / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = img.width * s; c.height = img.height * s;
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      res(c.toDataURL('image/jpeg', 0.78));
+    };
+    img.onerror = rej; img.src = url;
+  });
+}
+$('#fileIn').addEventListener('change', async e => {
+  for (const f of e.target.files) { try { state.board.unshift({id: uid(), type: 'img', src: await shrink(f), cap: ''}); } catch {} }
+  e.target.value = ''; save(); renderBoard();
+});
+$('#addQuote').onclick = () => { state.board.unshift({id: uid(), type: 'quote', text: 'She believed she could, so she did.'}); save(); renderBoard(); };
+$('#addUrl').onclick = () => { const u = prompt('Paste an image link'); if (u && /^https?:\/\//.test(u)) { state.board.unshift({id: uid(), type: 'img', src: u, cap: ''}); save(); renderBoard(); } };
+
+/* ---------- backup ---------- */
+$('#exportBtn').onclick = async () => {
+  const blob = new Blob([await enc(state)], {type: 'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `2027-backup-${new Date().toISOString().slice(0, 10)}.json`; a.click();
+  toast('Backup downloaded (encrypted)');
+};
+$('#importIn').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try { const s = await dec(await f.text()); if (!s.cats || !s.board) throw 0; if (!confirm('Replace what is on this device with the backup?')) return; state = s; save(); renderAll(); toast('Backup restored'); }
+  catch { toast('That file is not a 2027 backup'); }
+});
+
+function renderAll() { $('#wordInput').value = state.word || ''; countdown(); renderGoals(); renderBoard(); }
+})();
+</script>
+</body>
+</html>

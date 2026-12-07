@@ -1,0 +1,2 @@
+{"rewrites": [{"source": "/2027", "destination": "/index.html"}, {"source": "/2027/", "destination": "/index.html"}],
+ "headers": [{"source": "/(.*)", "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow"}, {"key": "Cache-Control", "value": "no-store"}]}]}
