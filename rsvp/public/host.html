@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guest list</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Layout idea: totals first, then one scannable guest table. */
+  :root {
+    --paper: #e9efe6; --card: #ffffff; --ink: #14281d; --muted: #55665b; --line: #cfd9cf;
+    --accent: #f0be3a; --yes: #1d6b41; --no: #8a3a2f; --warn-bg: #fff4cf;
+    --display: "Bricolage Grotesque", "Arial Narrow", Arial, sans-serif;
+    --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.45 var(--body); padding: 24px 16px 56px; }
+  .wrap { max-width: 980px; margin: 0 auto; display: grid; gap: 18px; }
+  header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; }
+  h1 { margin: 0; font: 800 clamp(28px, 6vw, 40px)/1.05 var(--display); letter-spacing: -.02em; text-wrap: balance; }
+  .eyebrow { margin: 0 0 4px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .tools { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { font: 600 15px/1 var(--body); color: var(--ink); background: var(--card); text-decoration: none; border: 1.5px solid var(--ink); border-radius: 999px; padding: 11px 16px; cursor: pointer; }
+  .btn.main { background: var(--accent); border-color: var(--accent); }
+  .btn:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .tile { background: var(--card); border-radius: 16px; padding: 16px 18px; }
+  .tile b { display: block; font: 800 38px/1 var(--display); font-variant-numeric: tabular-nums; }
+  .tile span { font-size: 14px; color: var(--muted); }
+  .warn { background: var(--warn-bg); border-radius: 14px; padding: 14px 16px; margin: 0; }
+  .panel { background: var(--card); border-radius: 16px; padding: 14px; }
+  .search { width: 100%; font: inherit; padding: 11px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: #f7faf6; margin-bottom: 10px; }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 640px; }
+  th { text-align: left; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding: 8px 10px; border-bottom: 1.5px solid var(--line); }
+  td { padding: 11px 10px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+  tr:last-child td { border-bottom: 0; }
+  td.num { font-variant-numeric: tabular-nums; }
+  .pill { display: inline-block; font-size: 13px; font-weight: 600; border-radius: 999px; padding: 3px 10px; color: #fff; white-space: nowrap; }
+  .pill.yes { background: var(--yes); } .pill.no { background: var(--no); }
+  .empty { margin: 0; padding: 26px 10px; color: var(--muted); text-align: center; }
+  .when { color: var(--muted); font-size: 14px; white-space: nowrap; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <p class="eyebrow">Guest list</p>
+      <h1 id="title">Loading</h1>
+    </div>
+    <div class="tools">
+      <button class="btn" id="copy" type="button">Copy invite link</button>
+      <a class="btn main" id="csv" href="#">Download list (CSV)</a>
+    </div>
+  </header>
+
+  <p class="warn" id="warn" hidden></p>
+
+  <div class="tiles">
+    <div class="tile"><b id="tGuests">0</b><span id="tGuestsLabel">people coming</span></div>
+    <div class="tile"><b id="tYes">0</b><span>said yes</span></div>
+    <div class="tile"><b id="tNo">0</b><span>said no</span></div>
+    <div class="tile"><b id="tAll">0</b><span>replies in total</span></div>
+  </div>
+
+  <div class="panel">
+    <input class="search" id="search" type="search" placeholder="Search by name, email or note" aria-label="Search the guest list">
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Name</th><th>Reply</th><th>Party</th><th>Note</th><th>Replied</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="empty" id="empty" hidden></p>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var key = location.pathname.split('/').filter(Boolean).pop();
+  var base = '/api/host/' + encodeURIComponent(key);
+  var replies = [];
+
+  $('csv').href = base + '/csv';
+  $('copy').addEventListener('click', function () {
+    var link = location.origin + '/';
+    var done = function () { $('copy').textContent = 'Copied: ' + link; setTimeout(function () { $('copy').textContent = 'Copy invite link'; }, 2500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(link).then(done, function () { $('copy').textContent = link; });
+    else $('copy').textContent = link;
+  });
+
+  function cell(text, cls) { var td = document.createElement('td'); td.textContent = text; if (cls) td.className = cls; return td; }
+
+  function draw() {
+    var q = $('search').value.trim().toLowerCase();
+    var shown = replies.filter(function (r) { return !q || (r.name + ' ' + r.email + ' ' + r.note).toLowerCase().indexOf(q) !== -1; });
+    var body = $('rows'); body.textContent = '';
+    shown.forEach(function (r) {
+      var tr = document.createElement('tr');
+      var who = document.createElement('td');
+      var b = document.createElement('strong'); b.textContent = r.name;
+      var e = document.createElement('div'); e.className = 'when'; e.style.whiteSpace = 'normal'; e.textContent = r.email;
+      who.appendChild(b); who.appendChild(e);
+      var reply = document.createElement('td');
+      var pill = document.createElement('span'); pill.className = 'pill ' + (r.attending ? 'yes' : 'no'); pill.textContent = r.attending ? 'Coming' : 'Not coming';
+      reply.appendChild(pill);
+      tr.appendChild(who); tr.appendChild(reply);
+      tr.appendChild(cell(r.attending ? String(r.guests) : '', 'num'));
+      tr.appendChild(cell(r.note || ''));
+      tr.appendChild(cell(new Date(r.at).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }), 'when'));
+      body.appendChild(tr);
+    });
+    $('empty').hidden = shown.length > 0;
+    $('empty').textContent = replies.length ? 'No reply matches that search.' : 'No replies yet. Send guests the invite link and they will show up here.';
+  }
+
+  function load() {
+    fetch(base + '/list').then(function (res) {
+      if (res.status === 404) throw new Error('This host link is not valid. Check the HOST_KEY setting.');
+      if (!res.ok) throw new Error('The list could not load. Refresh to try again.');
+      return res.json();
+    }).then(function (d) {
+      replies = d.replies;
+      document.title = 'Guest list · ' + d.title;
+      $('title').textContent = d.title;
+      $('tGuests').textContent = d.totals.guests;
+      $('tGuestsLabel').textContent = d.capacity ? 'people coming, of ' + d.capacity + ' seats' : 'people coming';
+      $('tYes').textContent = d.totals.yes; $('tNo').textContent = d.totals.no; $('tAll').textContent = d.totals.replies;
+      if (d.storage !== 'redis') {
+        $('warn').textContent = 'Replies are in temporary storage and can be lost. Connect a Redis database before you send the invite (see the README).';
+        $('warn').hidden = false;
+      }
+      draw();
+    }).catch(function (err) {
+      $('title').textContent = 'Guest list unavailable';
+      $('warn').textContent = err.message; $('warn').hidden = false;
+    });
+  }
+
+  $('search').addEventListener('input', draw);
+  load();
+  setInterval(function () { if (!document.hidden) load(); }, 20000);
+})();
+</script>
+</body>
+</html>

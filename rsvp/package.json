@@ -1,0 +1,13 @@
+{
+  "name": "rsvp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "One-page RSVP site: guests reply on their phones, the host sees the list and downloads it as CSV.",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test test/smoke.test.js"
+  },
+  "engines": { "node": ">=18" }
+}
