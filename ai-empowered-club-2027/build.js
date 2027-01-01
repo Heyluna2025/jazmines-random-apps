@@ -33,35 +33,45 @@ const grid = ROWS.map(words => {
   return row;
 });
 const cells = grid.map(r => [...r].map(c => `<i>${c}</i>`).join('')).join('\n');
+// Brand assets come from the club's own app in this repo.
+const SHARED = path.join(__dirname, '..', 'your-future-starts-here', 'public', 'shared');
+const bebas = fs.readFileSync(path.join(SHARED, 'fonts', 'bebas-neue-400-latin.woff2')).toString('base64');
+const nunito = fs.readFileSync(path.join(SHARED, 'fonts', 'nunito-variable-latin.woff2')).toString('base64');
+// The "A" mark, same path as public/shared/logo.js.
+const LOGO = `<span class="logo" role="img" aria-label="AI Empowered Club">
+<svg class="logo-mark" viewBox="0 0 240 200" aria-hidden="true"><path d="M76 45A24 24 0 0 1 114 45L232 192H114L32 100Z"/><circle cx="34" cy="164" r="28"/></svg>
+<span class="logo-text"><span class="logo-name">AI Empowered</span><span class="logo-sub">Club</span></span></span>`;
 const html = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The AI Empowered Club — 2027 Word Search</title>
+<title>AI Empowered Club — 2027 Word Search</title>
 <style>
+@font-face{font-family:'Bebas Neue';src:url(data:font/woff2;base64,${bebas}) format('woff2')}
+@font-face{font-family:'Nunito';font-weight:200 1000;src:url(data:font/woff2;base64,${nunito}) format('woff2')}
 *{box-sizing:border-box;margin:0}
-body{background:#050608;display:grid;place-items:center;min-height:100vh;font-family:'Inter',system-ui,sans-serif}
-.card{width:1080px;height:1350px;position:relative;color:#f4ead2;padding:44px;
- background:radial-gradient(900px 600px at 85% -10%,#1b2a3f 0%,transparent 60%),
- radial-gradient(700px 500px at -10% 110%,#2a2110 0%,transparent 60%),#0a0c10}
-.frame{height:100%;border:2px solid #c9a961;padding:58px 46px 40px;display:flex;flex-direction:column;align-items:center}
-.eyebrow{font-size:20px;letter-spacing:.5em;color:#c9a961;font-weight:600;margin-right:-.5em}
-h1{font-family:'Inter Display','Inter',sans-serif;font-weight:800;font-size:64px;letter-spacing:.06em;margin-top:14px;text-align:center;line-height:1.05}
-h1 b{color:#e6c67a;font-weight:800}
-.tag{font-size:17px;letter-spacing:.42em;color:#9aa3b2;margin-top:14px;margin-right:-.42em}
-.banner{margin-top:48px;width:100%;background:linear-gradient(180deg,#ecd292,#c9a961);color:#0a0c10;text-align:center;
- padding:26px 20px;font-weight:800;font-size:38px;line-height:1.22;letter-spacing:.02em}
-.banner em{font-style:normal;font-size:1.25em;font-weight:900}
-.grid{margin-top:48px;display:grid;grid-template-columns:repeat(24,1fr);width:100%;border-top:1.5px solid #f4ead2aa;border-left:1.5px solid #f4ead2aa}
-.grid i{font-style:normal;aspect-ratio:1/1.32;display:grid;place-items:center;font-weight:600;font-size:26px;
- border-right:1.5px solid #f4ead2aa;border-bottom:1.5px solid #f4ead2aa}
-.foot{margin-top:auto;width:100%;display:flex;justify-content:space-between;align-items:center;font-size:19px;letter-spacing:.12em;color:#c9a961;font-weight:600}
-.foot span:last-child{color:#9aa3b2;font-weight:500}
+body{background:#10082c;display:grid;place-items:center;min-height:100vh;font-family:'Nunito',system-ui,sans-serif}
+.card{width:1080px;height:1350px;position:relative;color:#fff;padding:44px;
+ background:radial-gradient(900px 620px at 88% -8%,#3a2487 0%,transparent 62%),
+ radial-gradient(760px 540px at -8% 108%,#2a1868 0%,transparent 62%),#160b3a}
+.frame{height:100%;border:2px solid #c9b8f5;padding:56px 46px 40px;display:flex;flex-direction:column;align-items:center}
+.logo{display:inline-flex;align-items:center;gap:.4em;line-height:1;white-space:nowrap;font-size:92px;color:#fff}
+.logo-mark{height:1.5em;width:auto;display:block;fill:currentColor}
+.logo-text{display:inline-flex;flex-direction:column;align-items:center}
+.logo-name,.logo-sub{font-family:'Bebas Neue',sans-serif;text-transform:uppercase;font-weight:400}
+.logo-name{font-size:1.12em;letter-spacing:.03em;line-height:.9}
+.logo-sub{font-size:.46em;letter-spacing:.5em;text-indent:.5em;margin-top:.14em;line-height:1}
+.banner{margin-top:52px;width:100%;background:linear-gradient(180deg,#f3eeff,#c9b8f5);color:#160b3a;text-align:center;
+ padding:22px 20px 16px;font-family:'Bebas Neue',sans-serif;font-size:58px;line-height:1.08;letter-spacing:.03em}
+.banner em{font-style:normal;font-size:1.3em;color:#3a2487}
+.grid{margin-top:48px;display:grid;grid-template-columns:repeat(24,1fr);width:100%;border-top:1.5px solid #c9b8f5aa;border-left:1.5px solid #c9b8f5aa}
+.grid i{font-style:normal;aspect-ratio:1/1.32;display:grid;place-items:center;font-weight:700;font-size:27px;
+ border-right:1.5px solid #c9b8f5aa;border-bottom:1.5px solid #c9b8f5aa}
+.foot{margin-top:auto;width:100%;display:flex;justify-content:space-between;align-items:center;font-size:20px;letter-spacing:.12em;color:#c9b8f5;font-weight:800}
+.foot span:last-child{color:#ffffffbd;font-weight:700}
 </style></head><body>
 <div class="card"><div class="frame">
-<div class="eyebrow">THE</div>
-<h1><b>AI</b> EMPOWERED CLUB</h1>
-<div class="tag">LEARN · BUILD · EARN WITH AI</div>
-<div class="banner">THE FIRST THREE THINGS YOU SEE<br>WILL COME TO YOU IN <em>2027</em>!</div>
+${LOGO}
+<div class="banner">The first three things you see<br>will come to you in <em>2027</em>!</div>
 <div class="grid">
 ${cells}
 </div>
